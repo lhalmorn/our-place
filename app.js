@@ -37,6 +37,14 @@ const compat = (a, b) => COMPAT.some(p => (p[0] === a && p[1] === b) || (p[0] ==
 
 let st = load() || { me: null, screen: 'welcome', pool: SID.slice(), votes: {}, order: [], why: {}, done: false, partner: null };
 if (!st.why) st.why = {};
+// the image set changed (8 styles dropped): forget any saved swipes/choices that point at images or styles that no longer exist
+(function () {
+  const ok = id => IDX[id] !== undefined;
+  ['votes', 'why'].forEach(k => { const o = st[k] || {}; Object.keys(o).forEach(id => { if (!ok(id)) delete o[id]; }); st[k] = o; });
+  st.order = (st.order || []).filter(ok);
+  if (st.log) st.log = st.log.filter(e => !e.img || ok(e.img));
+  st.pool = (st.pool || []).filter(s => s in S); if (!st.pool.length) st.pool = SID.slice();
+})();
 let sheet = null, cardLock = false, queue = null, curImg = null, resView = 'both', resTouched = false;
 
 function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
