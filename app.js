@@ -14,7 +14,9 @@ const IDX = {}; IMGS.forEach((im, i) => IDX[im.id] = i);
 const byStyle = {}; IMGS.forEach(im => (byStyle[im.style] = byStyle[im.style] || []).push(im));
 const KEY = 'ourplace.v1';
 const EXPLORE = 0.2;           // share of swipes that deliberately explore under-seen styles
-const MARGIN = 0.06;           // lead needed for a single-style recommendation
+const MARGIN = 0.06;           // lead needed for a single-style recommendation (single-person views)
+const MARGIN_BOTH = 0.25;      // same, for the combined view (lead as a share of the top shared score)
+const SHRINK_K = 4;            // a style needs ~4 swipes before its score counts at half strength
 const GOAL = 70;               // suggested swipes for solid results
 const MIN_DONE = 40;           // swipes before "I'm done" unlocks
 const SUPERLIKES = 3;          // super likes each person gets (undo refunds one; a full set can be swapped)
@@ -149,7 +151,15 @@ function imageScore(w, votes, id) { const v = votes[id]; if (v === 0) return 0; 
 function personProfile(votes, why) {
   const w = fit(samplesFor(votes, why)), scores = {};
   SID.forEach(sid => { const a = byStyle[sid]; scores[sid] = a.reduce((t, im) => t + imageScore(w, votes, im.id), 0) / a.length; });
-  return { w, scores, n: Object.keys(votes).length };
+  // Fair comparison between people: judge each style against THAT person's own average (a harsh marker and a generous one
+  // become comparable), and pull styles with few swipes toward that average (shrinkage / empirical Bayes).
+  const all = IMGS.reduce((t, im) => t + imageScore(w, votes, im.id), 0) / IMGS.length;
+  const gain = {};
+  SID.forEach(sid => {
+    const nObs = byStyle[sid].filter(im => im.id in votes).length;
+    gain[sid] = (scores[sid] - all) * nObs / (nObs + SHRINK_K);
+  });
+  return { w, scores, gain, base: all, n: Object.keys(votes).length };
 }
 function attrRows(w) { return ATTR.map((a, i) => ({ a, n: SUPPORT[i], v: w[AOFF + i] })).filter(r => r.n >= 4); }
 // which version of the styles someone leans to (classic / light / bold): the learned weight per variant, centred
@@ -402,6 +412,7 @@ function openMenu() {
 
 // ---------- results ----------
 const pct = x => Math.round(x * 100);
+const sg = g => (g >= 0 ? '+' : '') + Math.round(g * 100);       // signed points above/below that person's own average
 const attrChips = (rows, cls) => rows.length ? `<div class="chips">${rows.map(r => `<span class="chip ${cls || ''}">${ALABEL[r.a]}</span>`).join('')}</div>` : '<p class="muted small">Not enough yet.</p>';
 function lightbox(src) {
   const m = el(`<div class="modal" style="align-items:center"><img src="${src}" style="max-width:96vw;max-height:92vh;border-radius:14px" alt=""></div>`);
@@ -436,12 +447,21 @@ function rResults() {
   const pp = pt && unlocked ? personProfile(pt.votes, pt.why) : null;
   const names = { me: st.me, pt: pt ? pt.name : 'Partner' };
   const view = !unlocked ? 'me' : (resTouched ? resView : 'both');    // 'both' | 'me' | 'pt'  (combined view only once both are done)
-  const sc = {};
-  SID.forEach(sid => { sc[sid] = view === 'both' ? Math.sqrt(me.scores[sid] * pp.scores[sid]) : view === 'pt' ? pp.scores[sid] : me.scores[sid]; });
-  const ranked = SID.slice().sort((a, b) => sc[b] - sc[a]);
+  // Combined = Nash product of each person's gain over their OWN average; only styles both are above-average on count as shared.
+  const sc = {}, shown = {}, agreed = {}, key = {};
+  const solo = view === 'pt' ? pp : me;
+  if (view === 'both') {
+    let topN = 0;
+    SID.forEach(sid => { const a = me.gain[sid], b = pp.gain[sid]; agreed[sid] = a > 0 && b > 0; key[sid] = agreed[sid] ? 1 + Math.sqrt(a * b) : Math.min(a, b); if (agreed[sid]) topN = Math.max(topN, Math.sqrt(a * b)); });
+    SID.forEach(sid => { sc[sid] = agreed[sid] && topN ? Math.sqrt(me.gain[sid] * pp.gain[sid]) / topN : 0; shown[sid] = agreed[sid] ? '+' + Math.round(Math.sqrt(me.gain[sid] * pp.gain[sid]) * 100) : 'not shared'; });
+  } else {
+    SID.forEach(sid => { key[sid] = solo.gain[sid]; sc[sid] = solo.base + solo.gain[sid]; shown[sid] = pct(sc[sid]) + '%'; });
+  }
+  const ranked = SID.slice().sort((a, b) => key[b] - key[a]);
   const top = ranked[0], second = ranked[1];
+  const MG = view === 'both' ? MARGIN_BOTH : MARGIN;
   let verdict = '';
-  if (sc[top] - sc[second] >= MARGIN) verdict = `Go all-in on ${S[top].name}. It leads clearly, so one pure style beats a mix.`;
+  if (sc[top] - sc[second] >= MG) verdict = `Go all-in on ${S[top].name}. It leads clearly, so one pure style beats a mix.`;
   else if (compat(top, second)) verdict = `${S[top].name}, with touches of ${S[second].name}. They're close and sit well together.`;
   else verdict = `It's close between ${S[top].name} and ${S[second].name}, and they don't blend well. Pick one, or design both.`;
   const ins = view === 'both' ? insights(me, pp) : insights(view === 'pt' ? pp : me, null);
@@ -449,14 +469,14 @@ function rResults() {
   const canFinish = calibDone() && done >= MIN_DONE;
 
   const tabs = unlocked ? `<div class="tabs"><button data-v="both" class="${view === 'both' ? 'on' : ''}">Both</button><button data-v="me" class="${view === 'me' ? 'on' : ''}">${names.me}</button><button data-v="pt" class="${view === 'pt' ? 'on' : ''}">${names.pt}</button></div>` : '';
-  const status = unlocked ? `<p class="muted small">Ranked by ${view === 'both' ? 'what you both like (the overlap)' : (view === 'me' ? names.me : names.pt) + "'s taste alone"} · ${done} swiped by ${names.me}${pt ? ' · ' + Object.keys(pt.votes).length + ' by ' + names.pt : ''}</p>`
+  const status = unlocked ? `<p class="muted small">Ranked by ${view === 'both' ? 'how far each style sits above each of your own averages, so it is fair if one of you marks harder; a style only counts if you are both above average' : (view === 'me' ? names.me : names.pt) + "'s taste alone"} · ${done} swiped by ${names.me}${pt ? ' · ' + Object.keys(pt.votes).length + ' by ' + names.pt : ''}</p>`
     : `<div class="panel"><b>${st.done ? (pt ? `Waiting for ${names.pt} to finish` : 'Waiting for your partner') : 'This is just you so far'}</b><p class="small muted">${st.done ? "You're done. The combined ranking appears as soon as your partner taps \"I'm done\" too." : (pt ? "To keep it blind, your partner's answers stay hidden until you've both finished." : 'Your partner joins with the invite link. Swipe on your own: the combined ranking appears once you have both tapped "I\'m done".')}</p>${sync() && st.sid ? '<button class="btn small" id="inv">Copy invite link</button>' : ''}</div>`;
 
   // Only OUR flat is shown (restyled photos of the actual rooms). Styles without flat images yet get a note instead.
   const hasFlat = sid => !!FLAT[sid];
   const thumbOf = sid => hasFlat(sid) ? `flat/${sid}/thumb.jpg` : `thumb/${sid}.jpg`;
   const list = ranked.map((sid, i) => `<details ${i === 0 ? 'open' : ''}><summary><span class="rk">${i + 1}</span><img class="th" src="${thumbOf(sid)}" loading="lazy" alt=""><span class="nm">${S[sid].name}</span>
-      <span class="sc">${view === 'both' && pp ? `<small>${names.me[0]} ${pct(me.scores[sid])} · ${names.pt[0]} ${pct(pp.scores[sid])}</small> ` : ''}<b>${pct(sc[sid])}%</b></span></summary>
+      <span class="sc">${view === 'both' && pp ? `<small>${names.me[0]} ${sg(me.gain[sid])} · ${names.pt[0]} ${sg(pp.gain[sid])}</small> ` : ''}<b>${shown[sid]}</b></span></summary>
       <div class="house" data-sid="${sid}"><p class="muted small">${S[sid].essence}</p><div class="chips">${S[sid].palette.map(chip).join('')}</div>
       <h3>Our flat in ${S[sid].name}</h3>${flatBlock(sid)}</div></details>`).join('');
 
@@ -464,12 +484,12 @@ function rResults() {
       ${ins.aOnly.length || ins.bOnly.length ? `<h3>Where you differ</h3><p class="small muted">${names.me} likes, ${names.pt} doesn't:</p>${attrChips(ins.aOnly)}<p class="small muted">${names.pt} likes, ${names.me} doesn't:</p>${attrChips(ins.bOnly)}` : ''}`
     : `<h3>${view === 'pt' ? names.pt : names.me} loves</h3>${attrChips(ins.loves, 'good')}<h3>…and avoids</h3>${attrChips(ins.avoids, 'bad')}`;
 
-  const rank3 = ranked.slice(0, 3).map((s, i) => `${i + 1}. ${S[s].name} (${pct(sc[s])}%)`).join('; ');
+  const rank3 = ranked.slice(0, 3).map((s, i) => `${i + 1}. ${S[s].name} (${shown[s]})`).join('; ');
   const brief = [
     `DESIGN BRIEF (${names.me}${unlocked ? ' + ' + names.pt : ''})`,
     `Style ranking: ${rank3}`,
     `Lead style: ${S[top].name}. ${S[top].essence}`,
-    compat(top, second) && sc[top] - sc[second] < MARGIN ? `Blend in lightly: ${S[second].name}.` : 'Stay within one style; do not mix in other styles.',
+    compat(top, second) && sc[top] - sc[second] < MG ? `Blend in lightly: ${S[second].name}.` : 'Stay within one style; do not mix in other styles.',
     `Palette: ${S[top].palette.join(', ')}`,
     view === 'both' ? `Both love: ${ins.both.map(r => ALABEL[r.a]).join(', ') || 'n/a'}` : `Loves: ${(ins.loves || []).map(r => ALABEL[r.a]).join(', ')}`,
     view === 'both' ? `Both avoid: ${ins.avoid.map(r => ALABEL[r.a]).join(', ') || 'n/a'}` : `Avoids: ${(ins.avoids || []).map(r => ALABEL[r.a]).join(', ')}`,
@@ -478,7 +498,7 @@ function rResults() {
 
   const r = el(`<div><div class="top"><button class="icon" id="back">←</button><h2 style="margin:0;flex:1">${unlocked ? 'Your shared taste' : 'Your taste so far'}</h2></div>
     ${tabs}${status}
-    <div class="hero"><img src="${heroImg.src}" alt=""><div><div class="muted small">#1 ${view === 'both' ? 'for you both' : 'pick'} · ${pct(sc[top])}%</div><h2 style="margin:2px 0 4px">${S[top].name}</h2><div class="muted small">${S[top].essence}</div></div></div>
+    <div class="hero"><img src="${heroImg.src}" alt=""><div><div class="muted small">#1 ${view === 'both' ? 'for you both' : 'pick'} · ${shown[top]}</div><h2 style="margin:2px 0 4px">${S[top].name}</h2><div class="muted small">${S[top].essence}</div></div></div>
     <div class="panel"><b>${verdict}</b>${leanLine(view, me, pp, names)}</div>
     ${insHtml}
     <h3>All styles, ranked</h3><p class="muted small">Tap a style to see our own flat in it, in classic, light and bold versions.</p>
