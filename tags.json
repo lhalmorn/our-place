@@ -4579,5 +4579,7053 @@
 "tone": [
 "warm"
 ]
+},
+"art-deco_bathroom_light": {
+"colours": [
+"white-cream",
+"beige-sand",
+"deep-green"
+],
+"materials": [
+"ceramic-tile",
+"brass-gold",
+"plants"
+],
+"mood": [
+"elegant-classic",
+"bright-airy"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"art-deco_bed1_bold": {
+"colours": [
+"navy",
+"deep-green",
+"white-cream"
+],
+"materials": [
+"velvet",
+"brass-gold",
+"glass-mirror"
+],
+"mood": [
+"luxurious-glam",
+"dramatic-moody"
+],
+"form": [
+"angular-geometric"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"cool"
+]
+},
+"art-deco_bathroom_classic": {
+"colours": [
+"navy",
+"white-cream",
+"black",
+"deep-green"
+],
+"materials": [
+"ceramic-tile",
+"brass-gold",
+"marble-stone",
+"glass-mirror"
+],
+"mood": [
+"luxurious-glam",
+"dramatic-moody"
+],
+"form": [
+"angular-geometric",
+"ornate-detailed"
+],
+"light": [
+"dark-moody"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"cool"
+]
+},
+"art-deco_bathroom_bold": {
+"colours": [
+"deep-green",
+"white-cream"
+],
+"materials": [
+"ceramic-tile",
+"brass-gold",
+"glass-mirror",
+"plants"
+],
+"mood": [
+"luxurious-glam",
+"dramatic-moody"
+],
+"form": [
+"angular-geometric",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"plain"
+],
+"tone": [
+"warm"
+]
+},
+"art-deco_bed1_classic": {
+"colours": [
+"deep-green",
+"white-cream",
+"navy"
+],
+"materials": [
+"brass-gold",
+"velvet"
+],
+"mood": [
+"luxurious-glam",
+"elegant-classic"
+],
+"form": [
+"angular-geometric",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"neutral"
+]
+},
+"art-deco_bed1_light": {
+"colours": [
+"white-cream",
+"beige-sand",
+"blue-teal"
+],
+"materials": [
+"brass-gold",
+"glass-mirror",
+"rattan-cane",
+"timber"
+],
+"mood": [
+"elegant-classic",
+"bright-airy"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"art-deco_bed2_bold": {
+"colours": [
+"deep-green",
+"white-cream",
+"navy",
+"black"
+],
+"materials": [
+"brass-gold",
+"velvet",
+"glass-mirror",
+"black-metal"
+],
+"mood": [
+"dramatic-moody",
+"luxurious-glam"
+],
+"form": [
+"curved-organic",
+"angular-geometric"
+],
+"light": [
+"dark-moody"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"cool"
+]
+},
+"art-deco_bed2_classic": {
+"colours": [
+"navy",
+"deep-green",
+"white-cream"
+],
+"materials": [
+"brass-gold",
+"velvet"
+],
+"mood": [
+"luxurious-glam",
+"dramatic-moody"
+],
+"form": [
+"angular-geometric",
+"straight-clean"
+],
+"light": [
+"dark-moody"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"cool"
+]
+},
+"art-deco_bed2_light": {
+"colours": [
+"white-cream",
+"beige-sand",
+"sage-olive",
+"black"
+],
+"materials": [
+"brass-gold",
+"velvet",
+"linen-boucle"
+],
+"mood": [
+"elegant-classic",
+"luxurious-glam"
+],
+"form": [
+"angular-geometric",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"art-deco_kitchen_light": {
+"colours": [
+"white-cream",
+"deep-green",
+"warm-timber"
+],
+"materials": [
+"timber",
+"velvet",
+"brass-gold",
+"ceramic-tile"
+],
+"mood": [
+"elegant-classic",
+"bright-airy"
+],
+"form": [
+"angular-geometric",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"art-deco_kitchen_bold": {
+"colours": [
+"deep-green",
+"black",
+"navy",
+"white-cream"
+],
+"materials": [
+"brass-gold",
+"rattan-cane",
+"timber"
+],
+"mood": [
+"dramatic-moody",
+"elegant-classic"
+],
+"form": [
+"angular-geometric",
+"curved-organic"
+],
+"light": [
+"warm-low"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"cool"
+]
+},
+"art-deco_kitchen_classic": {
+"colours": [
+"deep-green",
+"black",
+"beige-sand"
+],
+"materials": [
+"brass-gold",
+"plants"
+],
+"mood": [
+"luxurious-glam",
+"dramatic-moody"
+],
+"form": [
+"angular-geometric",
+"ornate-detailed"
+],
+"light": [
+"dark-moody"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"art-deco_lounge_bold": {
+"colours": [
+"deep-green",
+"navy",
+"black",
+"warm-timber"
+],
+"materials": [
+"velvet",
+"brass-gold",
+"timber",
+"glass-mirror"
+],
+"mood": [
+"dramatic-moody",
+"luxurious-glam"
+],
+"form": [
+"angular-geometric",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"cool"
+]
+},
+"art-deco_lounge_light": {
+"colours": [
+"white-cream",
+"beige-sand",
+"warm-timber",
+"sage-olive"
+],
+"materials": [
+"timber",
+"brass-gold",
+"velvet",
+"glass-mirror"
+],
+"mood": [
+"elegant-classic",
+"bright-airy"
+],
+"form": [
+"curved-organic",
+"ornate-detailed"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"art-deco_sunroom_bold": {
+"colours": [
+"deep-green",
+"black",
+"white-cream"
+],
+"materials": [
+"brass-gold",
+"plants",
+"marble-stone",
+"timber"
+],
+"mood": [
+"luxurious-glam",
+"dramatic-moody"
+],
+"form": [
+"angular-geometric",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"art-deco_lounge_classic": {
+"colours": [
+"deep-green",
+"navy",
+"white-cream",
+"warm-timber"
+],
+"materials": [
+"velvet",
+"brass-gold",
+"timber"
+],
+"mood": [
+"dramatic-moody",
+"elegant-classic"
+],
+"form": [
+"angular-geometric",
+"ornate-detailed"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"cool"
+]
+},
+"art-deco_sunroom_light": {
+"colours": [
+"white-cream",
+"black",
+"beige-sand"
+],
+"materials": [
+"brass-gold",
+"glass-mirror",
+"velvet"
+],
+"mood": [
+"luxurious-glam",
+"elegant-classic"
+],
+"form": [
+"angular-geometric",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"art-deco_sunroom_classic": {
+"colours": [
+"navy",
+"deep-green",
+"black",
+"white-cream"
+],
+"materials": [
+"brass-gold",
+"glass-mirror"
+],
+"mood": [
+"luxurious-glam",
+"dramatic-moody"
+],
+"form": [
+"angular-geometric",
+"straight-clean"
+],
+"light": [
+"dark-moody"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"cool"
+]
+},
+"australian-coastal_bathroom_classic": {
+"colours": [
+"sage-olive",
+"white-cream",
+"beige-sand"
+],
+"materials": [
+"ceramic-tile",
+"rattan-cane",
+"plants",
+"glass-mirror"
+],
+"mood": [
+"calm-serene",
+"relaxed-casual"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"neutral"
+]
+},
+"australian-coastal_bed1_classic": {
+"colours": [
+"sage-olive",
+"white-cream",
+"beige-sand",
+"blue-teal"
+],
+"materials": [
+"linen-boucle",
+"timber",
+"rattan-cane"
+],
+"mood": [
+"calm-serene",
+"bright-airy"
+],
+"form": [
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"neutral"
+]
+},
+"australian-coastal_kitchen_classic": {
+"colours": [
+"white-cream",
+"beige-sand",
+"warm-timber"
+],
+"materials": [
+"timber",
+"rattan-cane"
+],
+"mood": [
+"bright-airy",
+"relaxed-casual"
+],
+"form": [
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"australian-coastal_bed2_light": {
+"colours": [
+"white-cream",
+"beige-sand",
+"sage-olive"
+],
+"materials": [
+"linen-boucle",
+"rattan-cane",
+"timber"
+],
+"mood": [
+"calm-serene",
+"relaxed-casual"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"australian-coastal_bed2_classic": {
+"colours": [
+"white-cream",
+"beige-sand",
+"sage-olive"
+],
+"materials": [
+"timber",
+"linen-boucle",
+"rattan-cane"
+],
+"mood": [
+"calm-serene",
+"relaxed-casual"
+],
+"form": [
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"australian-coastal_lounge_classic": {
+"colours": [
+"white-cream",
+"beige-sand",
+"sage-olive",
+"warm-timber"
+],
+"materials": [
+"rattan-cane",
+"linen-boucle",
+"timber",
+"plants"
+],
+"mood": [
+"calm-serene",
+"relaxed-casual"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"neutral"
+]
+},
+"australian-coastal_sunroom_classic": {
+"colours": [
+"white-cream",
+"beige-sand",
+"sage-olive"
+],
+"materials": [
+"rattan-cane",
+"timber",
+"linen-boucle",
+"plants"
+],
+"mood": [
+"calm-serene",
+"bright-airy"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"bohemian_bathroom_classic": {
+"colours": [
+"white-cream",
+"warm-timber",
+"terracotta-rust",
+"blue-teal"
+],
+"materials": [
+"ceramic-tile",
+"timber",
+"brass-gold",
+"plants"
+],
+"mood": [
+"cosy-warm",
+"eclectic-collected"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"bohemian_bed1_bold": {
+"colours": [
+"terracotta-rust",
+"blue-teal",
+"mustard-yellow",
+"warm-timber"
+],
+"materials": [
+"rattan-cane",
+"timber",
+"plants"
+],
+"mood": [
+"cosy-warm",
+"eclectic-collected"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"bohemian_bed1_classic": {
+"colours": [
+"white-cream",
+"terracotta-rust",
+"warm-timber",
+"mustard-yellow"
+],
+"materials": [
+"timber",
+"rattan-cane",
+"linen-boucle",
+"plants"
+],
+"mood": [
+"cosy-warm",
+"relaxed-casual"
+],
+"form": [
+"straight-clean",
+"angular-geometric"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"bohemian_bed1_light": {
+"colours": [
+"pink-blush",
+"white-cream",
+"beige-sand",
+"terracotta-rust"
+],
+"materials": [
+"rattan-cane",
+"timber",
+"linen-boucle",
+"plants"
+],
+"mood": [
+"cosy-warm",
+"relaxed-casual"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"bohemian_bed2_bold": {
+"colours": [
+"terracotta-rust",
+"mustard-yellow",
+"blue-teal",
+"white-cream"
+],
+"materials": [
+"rattan-cane",
+"linen-boucle",
+"plants"
+],
+"mood": [
+"cosy-warm",
+"rustic-earthy"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"bohemian_bed2_classic": {
+"colours": [
+"terracotta-rust",
+"beige-sand",
+"blue-teal",
+"mustard-yellow"
+],
+"materials": [
+"rattan-cane",
+"linen-boucle",
+"plants"
+],
+"mood": [
+"cosy-warm",
+"eclectic-collected"
+],
+"form": [
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"bohemian_bed2_light": {
+"colours": [
+"white-cream",
+"beige-sand",
+"terracotta-rust"
+],
+"materials": [
+"linen-boucle",
+"timber",
+"plants"
+],
+"mood": [
+"bright-airy",
+"relaxed-casual"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"bohemian_kitchen_classic": {
+"colours": [
+"white-cream",
+"warm-timber",
+"terracotta-rust",
+"mustard-yellow"
+],
+"materials": [
+"timber",
+"rattan-cane",
+"plants"
+],
+"mood": [
+"cosy-warm",
+"relaxed-casual"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"bohemian_kitchen_light": {
+"colours": [
+"white-cream",
+"terracotta-rust",
+"beige-sand"
+],
+"materials": [
+"rattan-cane",
+"plants",
+"timber"
+],
+"mood": [
+"relaxed-casual",
+"rustic-earthy"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"bohemian_lounge_bold": {
+"colours": [
+"terracotta-rust",
+"mustard-yellow",
+"warm-timber",
+"blue-teal"
+],
+"materials": [
+"rattan-cane",
+"timber",
+"brass-gold",
+"leather"
+],
+"mood": [
+"cosy-warm",
+"eclectic-collected"
+],
+"form": [
+"ornate-detailed",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"bohemian_lounge_classic": {
+"colours": [
+"beige-sand",
+"warm-timber",
+"blue-teal",
+"terracotta-rust"
+],
+"materials": [
+"timber",
+"rattan-cane",
+"plants"
+],
+"mood": [
+"cosy-warm",
+"eclectic-collected"
+],
+"form": [
+"straight-clean",
+"ornate-detailed"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"bohemian_sunroom_light": {
+"colours": [
+"white-cream",
+"warm-timber",
+"terracotta-rust"
+],
+"materials": [
+"timber",
+"brass-gold",
+"plants",
+"linen-boucle"
+],
+"mood": [
+"bright-airy",
+"relaxed-casual"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"bohemian_sunroom_classic": {
+"colours": [
+"terracotta-rust",
+"warm-timber",
+"blue-teal",
+"white-cream"
+],
+"materials": [
+"timber",
+"rattan-cane",
+"plants"
+],
+"mood": [
+"cosy-warm",
+"eclectic-collected"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"bohemian_sunroom_bold": {
+"colours": [
+"terracotta-rust",
+"mustard-yellow",
+"warm-timber"
+],
+"materials": [
+"timber",
+"rattan-cane",
+"plants"
+],
+"mood": [
+"cosy-warm",
+"eclectic-collected"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"contemporary_bathroom_classic": {
+"colours": [
+"white-cream",
+"beige-sand",
+"grey"
+],
+"materials": [
+"terrazzo",
+"black-metal",
+"glass-mirror",
+"plants"
+],
+"mood": [
+"bright-airy",
+"calm-serene"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"neutral"
+]
+},
+"contemporary_bed1_classic": {
+"colours": [
+"beige-sand",
+"white-cream",
+"grey",
+"black"
+],
+"materials": [
+"timber",
+"linen-boucle",
+"black-metal"
+],
+"mood": [
+"calm-serene",
+"elegant-classic"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"neutral"
+]
+},
+"contemporary_bed1_bold": {
+"colours": [
+"black",
+"grey",
+"white-cream"
+],
+"materials": [
+"leather",
+"linen-boucle",
+"black-metal"
+],
+"mood": [
+"dramatic-moody",
+"elegant-classic"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"dark-moody"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"neutral"
+]
+},
+"contemporary_bed2_classic": {
+"colours": [
+"white-cream",
+"beige-sand",
+"grey",
+"black"
+],
+"materials": [
+"linen-boucle",
+"black-metal",
+"glass-mirror"
+],
+"mood": [
+"calm-serene",
+"minimal-pure"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"neutral"
+]
+},
+"contemporary_kitchen_classic": {
+"colours": [
+"white-cream",
+"grey",
+"black"
+],
+"materials": [
+"timber",
+"linen-boucle",
+"black-metal"
+],
+"mood": [
+"minimal-pure",
+"calm-serene"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"neutral"
+]
+},
+"contemporary_lounge_classic": {
+"colours": [
+"beige-sand",
+"white-cream",
+"grey"
+],
+"materials": [
+"velvet",
+"linen-boucle",
+"timber"
+],
+"mood": [
+"calm-serene",
+"elegant-classic"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"neutral"
+]
+},
+"contemporary_lounge_bold": {
+"colours": [
+"grey",
+"white-cream",
+"warm-timber",
+"black"
+],
+"materials": [
+"linen-boucle",
+"timber",
+"marble-stone",
+"glass-mirror"
+],
+"mood": [
+"dramatic-moody",
+"elegant-classic"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"neutral"
+]
+},
+"contemporary_sunroom_classic": {
+"colours": [
+"beige-sand",
+"black",
+"white-cream",
+"grey"
+],
+"materials": [
+"black-metal",
+"glass-mirror",
+"plants"
+],
+"mood": [
+"calm-serene",
+"elegant-classic"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"neutral"
+]
+},
+"federation_bathroom_classic": {
+"colours": [
+"white-cream",
+"warm-timber",
+"sage-olive",
+"burgundy-red"
+],
+"materials": [
+"ceramic-tile",
+"timber",
+"brass-gold",
+"glass-mirror"
+],
+"mood": [
+"elegant-classic",
+"cosy-warm"
+],
+"form": [
+"straight-clean",
+"ornate-detailed"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"federation_bed1_bold": {
+"colours": [
+"deep-green",
+"burgundy-red",
+"warm-timber",
+"white-cream"
+],
+"materials": [
+"timber",
+"velvet",
+"brass-gold"
+],
+"mood": [
+"cosy-warm",
+"elegant-classic"
+],
+"form": [
+"ornate-detailed",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"federation_bed1_classic": {
+"colours": [
+"sage-olive",
+"burgundy-red",
+"white-cream",
+"warm-timber"
+],
+"materials": [
+"timber",
+"rattan-cane",
+"velvet"
+],
+"mood": [
+"cosy-warm",
+"elegant-classic"
+],
+"form": [
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"federation_bed1_light": {
+"colours": [
+"sage-olive",
+"white-cream",
+"warm-timber",
+"burgundy-red"
+],
+"materials": [
+"timber",
+"linen-boucle",
+"velvet"
+],
+"mood": [
+"calm-serene",
+"elegant-classic"
+],
+"form": [
+"ornate-detailed",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"federation_bed2_classic": {
+"colours": [
+"white-cream",
+"warm-timber",
+"sage-olive"
+],
+"materials": [
+"timber",
+"rattan-cane"
+],
+"mood": [
+"elegant-classic",
+"cosy-warm"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"federation_bed2_bold": {
+"colours": [
+"deep-green",
+"burgundy-red",
+"white-cream",
+"warm-timber"
+],
+"materials": [
+"timber",
+"velvet"
+],
+"mood": [
+"cosy-warm",
+"elegant-classic"
+],
+"form": [
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"federation_bed2_light": {
+"colours": [
+"sage-olive",
+"white-cream",
+"burgundy-red",
+"warm-timber"
+],
+"materials": [
+"timber",
+"linen-boucle",
+"glass-mirror"
+],
+"mood": [
+"calm-serene",
+"elegant-classic"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"neutral"
+]
+},
+"federation_kitchen_bold": {
+"colours": [
+"sage-olive",
+"warm-timber",
+"white-cream",
+"burgundy-red"
+],
+"materials": [
+"timber",
+"brass-gold"
+],
+"mood": [
+"cosy-warm",
+"elegant-classic"
+],
+"form": [
+"straight-clean",
+"ornate-detailed"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"plain"
+],
+"tone": [
+"warm"
+]
+},
+"federation_kitchen_light": {
+"colours": [
+"sage-olive",
+"warm-timber",
+"white-cream"
+],
+"materials": [
+"timber",
+"brass-gold"
+],
+"mood": [
+"elegant-classic",
+"calm-serene"
+],
+"form": [
+"ornate-detailed",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"plain"
+],
+"tone": [
+"warm"
+]
+},
+"federation_kitchen_classic": {
+"colours": [
+"sage-olive",
+"warm-timber",
+"white-cream"
+],
+"materials": [
+"timber"
+],
+"mood": [
+"cosy-warm",
+"relaxed-casual"
+],
+"form": [
+"straight-clean"
+],
+"light": [
+"warm-low"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"plain"
+],
+"tone": [
+"warm"
+]
+},
+"federation_lounge_classic": {
+"colours": [
+"white-cream",
+"burgundy-red",
+"warm-timber"
+],
+"materials": [
+"timber",
+"velvet",
+"plants"
+],
+"mood": [
+"elegant-classic",
+"cosy-warm"
+],
+"form": [
+"curved-organic",
+"ornate-detailed"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"federation_lounge_bold": {
+"colours": [
+"sage-olive",
+"warm-timber",
+"white-cream"
+],
+"materials": [
+"timber",
+"plants",
+"brass-gold",
+"rattan-cane"
+],
+"mood": [
+"elegant-classic",
+"cosy-warm"
+],
+"form": [
+"ornate-detailed",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"plain"
+],
+"tone": [
+"warm"
+]
+},
+"federation_sunroom_bold": {
+"colours": [
+"deep-green",
+"white-cream",
+"warm-timber",
+"burgundy-red"
+],
+"materials": [
+"timber",
+"glass-mirror",
+"brass-gold"
+],
+"mood": [
+"elegant-classic",
+"cosy-warm"
+],
+"form": [
+"ornate-detailed",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"federation_lounge_light": {
+"colours": [
+"sage-olive",
+"warm-timber",
+"white-cream",
+"beige-sand"
+],
+"materials": [
+"timber",
+"linen-boucle"
+],
+"mood": [
+"elegant-classic",
+"calm-serene"
+],
+"form": [
+"ornate-detailed",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"federation_sunroom_classic": {
+"colours": [
+"white-cream",
+"sage-olive",
+"warm-timber",
+"burgundy-red"
+],
+"materials": [
+"timber",
+"brass-gold",
+"plants"
+],
+"mood": [
+"elegant-classic",
+"cosy-warm"
+],
+"form": [
+"straight-clean",
+"ornate-detailed"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"plain"
+],
+"tone": [
+"warm"
+]
+},
+"federation_sunroom_light": {
+"colours": [
+"white-cream",
+"warm-timber"
+],
+"materials": [
+"timber",
+"brass-gold",
+"plants"
+],
+"mood": [
+"bright-airy",
+"elegant-classic"
+],
+"form": [
+"straight-clean",
+"ornate-detailed"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"french-country_bathroom_classic": {
+"colours": [
+"white-cream",
+"sage-olive",
+"beige-sand"
+],
+"materials": [
+"ceramic-tile",
+"timber",
+"brass-gold",
+"plants"
+],
+"mood": [
+"relaxed-casual",
+"rustic-earthy"
+],
+"form": [
+"straight-clean",
+"chunky-rustic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"french-country_bed1_bold": {
+"colours": [
+"mustard-yellow",
+"white-cream",
+"purple-plum",
+"sage-olive"
+],
+"materials": [
+"linen-boucle",
+"rattan-cane",
+"timber"
+],
+"mood": [
+"cosy-warm",
+"elegant-classic"
+],
+"form": [
+"ornate-detailed",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"french-country_bed1_light": {
+"colours": [
+"white-cream",
+"beige-sand",
+"sage-olive"
+],
+"materials": [
+"linen-boucle",
+"rattan-cane",
+"timber"
+],
+"mood": [
+"calm-serene",
+"elegant-classic"
+],
+"form": [
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"french-country_bed1_classic": {
+"colours": [
+"white-cream",
+"purple-plum",
+"sage-olive"
+],
+"materials": [
+"rattan-cane",
+"linen-boucle"
+],
+"mood": [
+"calm-serene",
+"elegant-classic"
+],
+"form": [
+"ornate-detailed",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"french-country_kitchen_bold": {
+"colours": [
+"mustard-yellow",
+"purple-plum",
+"sage-olive"
+],
+"materials": [
+"timber",
+"velvet"
+],
+"mood": [
+"eclectic-collected",
+"playful-colourful"
+],
+"form": [
+"ornate-detailed",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"french-country_bed2_classic": {
+"colours": [
+"white-cream",
+"sage-olive"
+],
+"materials": [
+"linen-boucle",
+"rattan-cane",
+"glass-mirror"
+],
+"mood": [
+"calm-serene",
+"relaxed-casual"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"french-country_kitchen_classic": {
+"colours": [
+"white-cream",
+"warm-timber",
+"mustard-yellow"
+],
+"materials": [
+"timber",
+"ceramic-tile",
+"black-metal"
+],
+"mood": [
+"cosy-warm",
+"rustic-earthy"
+],
+"form": [
+"curved-organic",
+"ornate-detailed"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"french-country_lounge_classic": {
+"colours": [
+"white-cream",
+"beige-sand",
+"warm-timber",
+"purple-plum"
+],
+"materials": [
+"timber",
+"linen-boucle",
+"black-metal"
+],
+"mood": [
+"elegant-classic",
+"cosy-warm"
+],
+"form": [
+"ornate-detailed",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"french-country_sunroom_bold": {
+"colours": [
+"beige-sand",
+"purple-plum",
+"sage-olive",
+"blue-teal"
+],
+"materials": [
+"timber",
+"brass-gold",
+"plants"
+],
+"mood": [
+"elegant-classic",
+"eclectic-collected"
+],
+"form": [
+"curved-organic",
+"ornate-detailed"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"french-country_lounge_light": {
+"colours": [
+"white-cream",
+"beige-sand",
+"purple-plum"
+],
+"materials": [
+"timber",
+"linen-boucle",
+"plants"
+],
+"mood": [
+"elegant-classic",
+"bright-airy"
+],
+"form": [
+"curved-organic",
+"ornate-detailed"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"french-country_sunroom_classic": {
+"colours": [
+"white-cream",
+"beige-sand",
+"sage-olive",
+"grey"
+],
+"materials": [
+"linen-boucle",
+"plants",
+"timber",
+"glass-mirror"
+],
+"mood": [
+"bright-airy",
+"relaxed-casual"
+],
+"form": [
+"curved-organic",
+"ornate-detailed"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"hamptons_bathroom_classic": {
+"colours": [
+"white-cream",
+"navy",
+"beige-sand"
+],
+"materials": [
+"ceramic-tile",
+"glass-mirror",
+"plants"
+],
+"mood": [
+"bright-airy",
+"relaxed-casual"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"neutral"
+]
+},
+"hamptons_bed1_classic": {
+"colours": [
+"white-cream",
+"navy"
+],
+"materials": [
+"rattan-cane",
+"linen-boucle"
+],
+"mood": [
+"bright-airy",
+"relaxed-casual"
+],
+"form": [
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"neutral"
+]
+},
+"hamptons_bed2_bold": {
+"colours": [
+"grey",
+"white-cream",
+"navy",
+"beige-sand"
+],
+"materials": [
+"rattan-cane",
+"glass-mirror",
+"timber",
+"linen-boucle"
+],
+"mood": [
+"elegant-classic",
+"cosy-warm"
+],
+"form": [
+"straight-clean",
+"ornate-detailed"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"hamptons_bed2_classic": {
+"colours": [
+"white-cream",
+"navy",
+"beige-sand",
+"warm-timber"
+],
+"materials": [
+"timber",
+"rattan-cane",
+"glass-mirror"
+],
+"mood": [
+"calm-serene",
+"bright-airy"
+],
+"form": [
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"cool"
+]
+},
+"hamptons_kitchen_classic": {
+"colours": [
+"white-cream",
+"grey",
+"navy",
+"warm-timber"
+],
+"materials": [
+"timber",
+"rattan-cane"
+],
+"mood": [
+"elegant-classic",
+"relaxed-casual"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"plain"
+],
+"tone": [
+"neutral"
+]
+},
+"hamptons_lounge_classic": {
+"colours": [
+"white-cream",
+"navy",
+"warm-timber",
+"beige-sand"
+],
+"materials": [
+"timber",
+"rattan-cane",
+"linen-boucle",
+"plants"
+],
+"mood": [
+"elegant-classic",
+"relaxed-casual"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"hamptons_sunroom_classic": {
+"colours": [
+"white-cream",
+"blue-teal",
+"warm-timber",
+"beige-sand"
+],
+"materials": [
+"timber",
+"rattan-cane",
+"plants"
+],
+"mood": [
+"bright-airy",
+"relaxed-casual"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"cool"
+]
+},
+"hamptons_sunroom_light": {
+"colours": [
+"sage-olive",
+"blue-teal",
+"warm-timber",
+"white-cream"
+],
+"materials": [
+"timber",
+"linen-boucle"
+],
+"mood": [
+"bright-airy",
+"elegant-classic"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"cool"
+]
+},
+"hollywood-regency_bathroom_classic": {
+"colours": [
+"black",
+"white-cream",
+"deep-green"
+],
+"materials": [
+"ceramic-tile",
+"brass-gold",
+"glass-mirror",
+"marble-stone"
+],
+"mood": [
+"luxurious-glam",
+"dramatic-moody"
+],
+"form": [
+"angular-geometric",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"hollywood-regency_bed1_classic": {
+"colours": [
+"black",
+"grey",
+"white-cream",
+"deep-green"
+],
+"materials": [
+"velvet",
+"brass-gold",
+"glass-mirror"
+],
+"mood": [
+"luxurious-glam",
+"dramatic-moody"
+],
+"form": [
+"ornate-detailed",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"neutral"
+]
+},
+"hollywood-regency_bed2_classic": {
+"colours": [
+"black",
+"deep-green",
+"multicolour-bold",
+"white-cream"
+],
+"materials": [
+"velvet",
+"brass-gold",
+"glass-mirror"
+],
+"mood": [
+"dramatic-moody",
+"luxurious-glam"
+],
+"form": [
+"ornate-detailed",
+"straight-clean"
+],
+"light": [
+"dark-moody"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"cool"
+]
+},
+"hollywood-regency_kitchen_classic": {
+"colours": [
+"black",
+"white-cream",
+"deep-green"
+],
+"materials": [
+"brass-gold",
+"glass-mirror",
+"velvet"
+],
+"mood": [
+"luxurious-glam",
+"dramatic-moody"
+],
+"form": [
+"ornate-detailed",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"neutral"
+]
+},
+"hollywood-regency_kitchen_bold": {
+"colours": [
+"deep-green",
+"black",
+"white-cream"
+],
+"materials": [
+"brass-gold",
+"velvet",
+"glass-mirror"
+],
+"mood": [
+"luxurious-glam",
+"dramatic-moody"
+],
+"form": [
+"angular-geometric",
+"ornate-detailed"
+],
+"light": [
+"dark-moody"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"plain"
+],
+"tone": [
+"warm"
+]
+},
+"hollywood-regency_lounge_light": {
+"colours": [
+"white-cream",
+"pink-blush",
+"warm-timber"
+],
+"materials": [
+"brass-gold",
+"glass-mirror",
+"velvet",
+"timber"
+],
+"mood": [
+"elegant-classic",
+"luxurious-glam"
+],
+"form": [
+"ornate-detailed",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"hollywood-regency_sunroom_bold": {
+"colours": [
+"black",
+"grey",
+"white-cream"
+],
+"materials": [
+"brass-gold",
+"glass-mirror",
+"velvet"
+],
+"mood": [
+"luxurious-glam",
+"dramatic-moody"
+],
+"form": [
+"ornate-detailed",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"neutral"
+]
+},
+"hollywood-regency_lounge_classic": {
+"colours": [
+"deep-green",
+"black",
+"white-cream"
+],
+"materials": [
+"brass-gold",
+"velvet",
+"glass-mirror"
+],
+"mood": [
+"luxurious-glam",
+"dramatic-moody"
+],
+"form": [
+"straight-clean",
+"ornate-detailed"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"plain"
+],
+"tone": [
+"neutral"
+]
+},
+"hollywood-regency_lounge_bold": {
+"colours": [
+"deep-green",
+"black",
+"white-cream",
+"pink-blush"
+],
+"materials": [
+"brass-gold",
+"velvet",
+"timber"
+],
+"mood": [
+"luxurious-glam",
+"dramatic-moody"
+],
+"form": [
+"angular-geometric",
+"ornate-detailed"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"cool"
+]
+},
+"japandi_bathroom_classic": {
+"colours": [
+"white-cream",
+"black",
+"warm-timber"
+],
+"materials": [
+"ceramic-tile",
+"black-metal",
+"timber",
+"glass-mirror"
+],
+"mood": [
+"bright-airy",
+"relaxed-casual"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"hollywood-regency_sunroom_classic": {
+"colours": [
+"white-cream",
+"black",
+"deep-green"
+],
+"materials": [
+"brass-gold",
+"velvet",
+"glass-mirror"
+],
+"mood": [
+"luxurious-glam",
+"bright-airy"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"plain"
+],
+"tone": [
+"neutral"
+]
+},
+"japandi_bed1_light": {
+"colours": [
+"white-cream",
+"beige-sand",
+"warm-timber"
+],
+"materials": [
+"timber",
+"linen-boucle"
+],
+"mood": [
+"calm-serene",
+"minimal-pure"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"sparse"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"japandi_bed2_classic": {
+"colours": [
+"white-cream",
+"warm-timber",
+"grey",
+"beige-sand"
+],
+"materials": [
+"timber",
+"linen-boucle",
+"rattan-cane"
+],
+"mood": [
+"calm-serene",
+"cosy-warm"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"japandi_bed1_classic": {
+"colours": [
+"white-cream",
+"grey",
+"warm-timber"
+],
+"materials": [
+"timber",
+"linen-boucle",
+"rattan-cane"
+],
+"mood": [
+"calm-serene",
+"relaxed-casual"
+],
+"form": [
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"sparse"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"neutral"
+]
+},
+"japandi_sunroom_classic": {
+"colours": [
+"beige-sand",
+"white-cream",
+"warm-timber",
+"black"
+],
+"materials": [
+"timber"
+],
+"mood": [
+"calm-serene",
+"relaxed-casual"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"sparse"
+],
+"pattern": [
+"plain"
+],
+"tone": [
+"warm"
+]
+},
+"japandi_lounge_classic": {
+"colours": [
+"beige-sand",
+"white-cream",
+"warm-timber",
+"grey"
+],
+"materials": [
+"timber",
+"plaster-limewash",
+"plants"
+],
+"mood": [
+"calm-serene",
+"cosy-warm"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"maximalist-eclectic_bathroom_classic": {
+"colours": [
+"deep-green",
+"multicolour-bold",
+"navy"
+],
+"materials": [
+"ceramic-tile",
+"patterned-wallpaper",
+"brass-gold"
+],
+"mood": [
+"playful-colourful",
+"eclectic-collected"
+],
+"form": [
+"angular-geometric",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"cool"
+]
+},
+"japandi_kitchen_classic": {
+"colours": [
+"white-cream",
+"warm-timber",
+"black"
+],
+"materials": [
+"timber",
+"rattan-cane"
+],
+"mood": [
+"cosy-warm",
+"relaxed-casual"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"maximalist-eclectic_bed1_classic": {
+"colours": [
+"multicolour-bold",
+"deep-green",
+"purple-plum",
+"pink-blush"
+],
+"materials": [
+"patterned-wallpaper",
+"brass-gold",
+"velvet"
+],
+"mood": [
+"eclectic-collected",
+"playful-colourful"
+],
+"form": [
+"ornate-detailed",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"maximalist-eclectic_bed2_classic": {
+"colours": [
+"multicolour-bold",
+"deep-green",
+"blue-teal",
+"pink-blush"
+],
+"materials": [
+"patterned-wallpaper",
+"velvet",
+"brass-gold"
+],
+"mood": [
+"playful-colourful",
+"eclectic-collected"
+],
+"form": [
+"ornate-detailed",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"cool"
+]
+},
+"maximalist-eclectic_kitchen_classic": {
+"colours": [
+"multicolour-bold",
+"deep-green",
+"purple-plum",
+"navy"
+],
+"materials": [
+"patterned-wallpaper",
+"brass-gold",
+"velvet",
+"plants"
+],
+"mood": [
+"eclectic-collected",
+"playful-colourful"
+],
+"form": [
+"ornate-detailed",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"maximalist-eclectic_lounge_classic": {
+"colours": [
+"multicolour-bold",
+"blue-teal",
+"purple-plum",
+"deep-green"
+],
+"materials": [
+"patterned-wallpaper",
+"velvet",
+"timber"
+],
+"mood": [
+"eclectic-collected",
+"playful-colourful"
+],
+"form": [
+"ornate-detailed"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"maximalist-eclectic_sunroom_bold": {
+"colours": [
+"multicolour-bold",
+"warm-timber",
+"deep-green",
+"white-cream"
+],
+"materials": [
+"patterned-wallpaper",
+"timber",
+"brass-gold",
+"plants"
+],
+"mood": [
+"eclectic-collected",
+"playful-colourful"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"maximalist-eclectic_sunroom_light": {
+"colours": [
+"white-cream",
+"warm-timber",
+"pink-blush",
+"sage-olive"
+],
+"materials": [
+"timber",
+"patterned-wallpaper",
+"brass-gold",
+"plants"
+],
+"mood": [
+"eclectic-collected",
+"elegant-classic"
+],
+"form": [
+"ornate-detailed",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"maximalist-eclectic_sunroom_classic": {
+"colours": [
+"multicolour-bold",
+"deep-green",
+"purple-plum",
+"blue-teal"
+],
+"materials": [
+"patterned-wallpaper",
+"velvet",
+"brass-gold",
+"timber"
+],
+"mood": [
+"eclectic-collected",
+"playful-colourful"
+],
+"form": [
+"ornate-detailed",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"cool"
+]
+},
+"mediterranean_bed1_bold": {
+"colours": [
+"mustard-yellow",
+"terracotta-rust",
+"deep-green",
+"warm-timber"
+],
+"materials": [
+"plaster-limewash",
+"timber",
+"rattan-cane"
+],
+"mood": [
+"cosy-warm",
+"eclectic-collected"
+],
+"form": [
+"angular-geometric",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"mediterranean_bathroom_classic": {
+"colours": [
+"white-cream",
+"warm-timber",
+"multicolour-bold",
+"terracotta-rust"
+],
+"materials": [
+"ceramic-tile",
+"plaster-limewash",
+"timber",
+"plants"
+],
+"mood": [
+"rustic-earthy",
+"cosy-warm"
+],
+"form": [
+"straight-clean",
+"chunky-rustic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"mediterranean_bed1_classic": {
+"colours": [
+"white-cream",
+"warm-timber",
+"sage-olive",
+"navy"
+],
+"materials": [
+"timber",
+"rattan-cane",
+"plaster-limewash",
+"plants"
+],
+"mood": [
+"cosy-warm",
+"relaxed-casual"
+],
+"form": [
+"straight-clean",
+"angular-geometric"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"mediterranean_bed2_bold": {
+"colours": [
+"mustard-yellow",
+"white-cream",
+"blue-teal",
+"warm-timber"
+],
+"materials": [
+"plaster-limewash",
+"black-metal",
+"timber"
+],
+"mood": [
+"cosy-warm",
+"eclectic-collected"
+],
+"form": [
+"ornate-detailed",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"mediterranean_bed2_classic": {
+"colours": [
+"mustard-yellow",
+"navy",
+"terracotta-rust",
+"white-cream"
+],
+"materials": [
+"plaster-limewash",
+"timber",
+"rattan-cane",
+"black-metal"
+],
+"mood": [
+"cosy-warm",
+"rustic-earthy"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"mediterranean_bed2_light": {
+"colours": [
+"white-cream",
+"beige-sand",
+"warm-timber",
+"sage-olive"
+],
+"materials": [
+"timber",
+"linen-boucle",
+"rattan-cane"
+],
+"mood": [
+"calm-serene",
+"relaxed-casual"
+],
+"form": [
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"mediterranean_kitchen_bold": {
+"colours": [
+"mustard-yellow",
+"warm-timber",
+"navy",
+"terracotta-rust"
+],
+"materials": [
+"timber",
+"plaster-limewash",
+"ceramic-tile",
+"plants"
+],
+"mood": [
+"rustic-earthy",
+"cosy-warm"
+],
+"form": [
+"ornate-detailed",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"mediterranean_kitchen_classic": {
+"colours": [
+"beige-sand",
+"sage-olive",
+"navy"
+],
+"materials": [
+"plaster-limewash",
+"timber",
+"ceramic-tile"
+],
+"mood": [
+"rustic-earthy",
+"cosy-warm"
+],
+"form": [
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"mediterranean_lounge_bold": {
+"colours": [
+"mustard-yellow",
+"terracotta-rust",
+"white-cream",
+"multicolour-bold"
+],
+"materials": [
+"plaster-limewash",
+"timber",
+"velvet",
+"linen-boucle"
+],
+"mood": [
+"cosy-warm",
+"eclectic-collected"
+],
+"form": [
+"ornate-detailed",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"mediterranean_sunroom_classic": {
+"colours": [
+"beige-sand",
+"navy",
+"warm-timber"
+],
+"materials": [
+"timber",
+"plaster-limewash",
+"plants",
+"black-metal"
+],
+"mood": [
+"cosy-warm",
+"eclectic-collected"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"mediterranean_lounge_classic": {
+"colours": [
+"mustard-yellow",
+"blue-teal",
+"sage-olive"
+],
+"materials": [
+"plaster-limewash",
+"timber",
+"brass-gold",
+"plants"
+],
+"mood": [
+"cosy-warm",
+"eclectic-collected"
+],
+"form": [
+"ornate-detailed",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"mid-century-modern_bathroom_classic": {
+"colours": [
+"white-cream",
+"warm-timber"
+],
+"materials": [
+"ceramic-tile",
+"timber",
+"glass-mirror",
+"terrazzo"
+],
+"mood": [
+"bright-airy",
+"relaxed-casual"
+],
+"form": [
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"neutral"
+]
+},
+"mid-century-modern_bed1_classic": {
+"colours": [
+"terracotta-rust",
+"warm-timber",
+"white-cream",
+"blue-teal"
+],
+"materials": [
+"timber",
+"leather",
+"brass-gold"
+],
+"mood": [
+"cosy-warm",
+"relaxed-casual"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"mid-century-modern_kitchen_bold": {
+"colours": [
+"deep-green",
+"warm-timber",
+"beige-sand"
+],
+"materials": [
+"timber",
+"leather"
+],
+"mood": [
+"cosy-warm",
+"dramatic-moody"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"dark-moody"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"mid-century-modern_bed1_light": {
+"colours": [
+"white-cream",
+"beige-sand",
+"warm-timber",
+"terracotta-rust"
+],
+"materials": [
+"timber",
+"leather",
+"linen-boucle",
+"plants"
+],
+"mood": [
+"bright-airy",
+"relaxed-casual"
+],
+"form": [
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"mid-century-modern_bed2_classic": {
+"colours": [
+"terracotta-rust",
+"white-cream",
+"blue-teal",
+"mustard-yellow"
+],
+"materials": [
+"timber",
+"leather",
+"brass-gold",
+"plants"
+],
+"mood": [
+"cosy-warm",
+"playful-colourful"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"mid-century-modern_kitchen_classic": {
+"colours": [
+"white-cream",
+"warm-timber",
+"beige-sand"
+],
+"materials": [
+"timber",
+"leather"
+],
+"mood": [
+"relaxed-casual",
+"cosy-warm"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"plain"
+],
+"tone": [
+"warm"
+]
+},
+"mid-century-modern_kitchen_light": {
+"colours": [
+"white-cream",
+"warm-timber",
+"beige-sand"
+],
+"materials": [
+"timber",
+"brass-gold",
+"ceramic-tile"
+],
+"mood": [
+"bright-airy",
+"relaxed-casual"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"plain"
+],
+"tone": [
+"warm"
+]
+},
+"mid-century-modern_lounge_classic": {
+"colours": [
+"white-cream",
+"warm-timber",
+"beige-sand",
+"blue-teal"
+],
+"materials": [
+"timber",
+"leather",
+"brass-gold"
+],
+"mood": [
+"cosy-warm",
+"bright-airy"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"mid-century-modern_lounge_light": {
+"colours": [
+"white-cream",
+"beige-sand",
+"warm-timber"
+],
+"materials": [
+"timber",
+"leather",
+"brass-gold"
+],
+"mood": [
+"bright-airy",
+"calm-serene"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"plain"
+],
+"tone": [
+"warm"
+]
+},
+"mid-century-modern_sunroom_classic": {
+"colours": [
+"white-cream",
+"warm-timber",
+"terracotta-rust"
+],
+"materials": [
+"timber",
+"leather",
+"brass-gold",
+"plants"
+],
+"mood": [
+"bright-airy",
+"elegant-classic"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"mid-century_bathroom_classic": {
+"colours": [
+"white-cream",
+"warm-timber",
+"sage-olive"
+],
+"materials": [
+"ceramic-tile",
+"timber",
+"brass-gold",
+"plants"
+],
+"mood": [
+"cosy-warm",
+"relaxed-casual"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"mid-century_bed1_bold": {
+"colours": [
+"white-cream",
+"warm-timber",
+"sage-olive",
+"mustard-yellow"
+],
+"materials": [
+"timber",
+"linen-boucle"
+],
+"mood": [
+"cosy-warm",
+"relaxed-casual"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"mid-century_bed1_classic": {
+"colours": [
+"white-cream",
+"warm-timber",
+"terracotta-rust",
+"mustard-yellow"
+],
+"materials": [
+"timber",
+"linen-boucle"
+],
+"mood": [
+"cosy-warm",
+"relaxed-casual"
+],
+"form": [
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"mid-century_bed2_classic": {
+"colours": [
+"white-cream",
+"warm-timber",
+"terracotta-rust",
+"mustard-yellow"
+],
+"materials": [
+"timber",
+"rattan-cane",
+"linen-boucle"
+],
+"mood": [
+"cosy-warm",
+"relaxed-casual"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"mid-century_kitchen_classic": {
+"colours": [
+"white-cream",
+"warm-timber",
+"terracotta-rust"
+],
+"materials": [
+"timber"
+],
+"mood": [
+"cosy-warm",
+"relaxed-casual"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"plain"
+],
+"tone": [
+"warm"
+]
+},
+"mid-century_lounge_classic": {
+"colours": [
+"white-cream",
+"sage-olive",
+"warm-timber",
+"beige-sand"
+],
+"materials": [
+"timber",
+"linen-boucle",
+"rattan-cane",
+"plants"
+],
+"mood": [
+"relaxed-casual",
+"cosy-warm"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"mid-century_lounge_light": {
+"colours": [
+"white-cream",
+"beige-sand",
+"warm-timber",
+"sage-olive"
+],
+"materials": [
+"timber",
+"linen-boucle",
+"plants"
+],
+"mood": [
+"calm-serene",
+"bright-airy"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"mid-century_sunroom_classic": {
+"colours": [
+"white-cream",
+"warm-timber",
+"mustard-yellow",
+"terracotta-rust"
+],
+"materials": [
+"timber",
+"rattan-cane",
+"brass-gold",
+"plants"
+],
+"mood": [
+"cosy-warm",
+"relaxed-casual"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"minimalist_bathroom_classic": {
+"colours": [
+"white-cream",
+"black"
+],
+"materials": [
+"ceramic-tile",
+"black-metal",
+"glass-mirror",
+"terrazzo"
+],
+"mood": [
+"minimal-pure",
+"bright-airy"
+],
+"form": [
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"sparse"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"neutral"
+]
+},
+"minimalist_bed1_classic": {
+"colours": [
+"white-cream",
+"beige-sand"
+],
+"materials": [
+"linen-boucle",
+"timber"
+],
+"mood": [
+"calm-serene",
+"minimal-pure"
+],
+"form": [
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"sparse"
+],
+"pattern": [
+"plain"
+],
+"tone": [
+"neutral"
+]
+},
+"minimalist_bed2_classic": {
+"colours": [
+"white-cream",
+"grey",
+"black",
+"beige-sand"
+],
+"materials": [
+"timber",
+"black-metal",
+"glass-mirror",
+"linen-boucle"
+],
+"mood": [
+"minimal-pure",
+"bright-airy"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"sparse"
+],
+"pattern": [
+"plain"
+],
+"tone": [
+"neutral"
+]
+},
+"minimalist_bed2_light": {
+"colours": [
+"white-cream",
+"grey"
+],
+"materials": [
+"linen-boucle"
+],
+"mood": [
+"minimal-pure",
+"bright-airy"
+],
+"form": [
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"sparse"
+],
+"pattern": [
+"plain"
+],
+"tone": [
+"neutral"
+]
+},
+"minimalist_kitchen_classic": {
+"colours": [
+"white-cream",
+"beige-sand",
+"black"
+],
+"materials": [
+"timber",
+"black-metal"
+],
+"mood": [
+"minimal-pure",
+"bright-airy"
+],
+"form": [
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"sparse"
+],
+"pattern": [
+"plain"
+],
+"tone": [
+"neutral"
+]
+},
+"minimalist_kitchen_light": {
+"colours": [
+"white-cream",
+"warm-timber"
+],
+"materials": [
+"timber"
+],
+"mood": [
+"minimal-pure",
+"bright-airy"
+],
+"form": [
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"sparse"
+],
+"pattern": [
+"plain"
+],
+"tone": [
+"neutral"
+]
+},
+"mid-century_bed2_light": {
+"colours": [
+"white-cream",
+"beige-sand",
+"warm-timber"
+],
+"materials": [
+"timber",
+"linen-boucle"
+],
+"mood": [
+"calm-serene",
+"cosy-warm"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"minimalist_sunroom_light": {
+"colours": [
+"white-cream",
+"beige-sand",
+"warm-timber"
+],
+"materials": [
+"timber",
+"rattan-cane"
+],
+"mood": [
+"bright-airy",
+"minimal-pure"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"sparse"
+],
+"pattern": [
+"plain"
+],
+"tone": [
+"warm"
+]
+},
+"minimalist_sunroom_classic": {
+"colours": [
+"white-cream",
+"black"
+],
+"materials": [
+"black-metal"
+],
+"mood": [
+"minimal-pure",
+"bright-airy"
+],
+"form": [
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"sparse"
+],
+"pattern": [
+"plain"
+],
+"tone": [
+"neutral"
+]
+},
+"organic-modern_bathroom_classic": {
+"colours": [
+"white-cream",
+"beige-sand"
+],
+"materials": [
+"ceramic-tile",
+"marble-stone",
+"glass-mirror"
+],
+"mood": [
+"calm-serene",
+"relaxed-casual"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"minimalist_lounge_classic": {
+"colours": [
+"white-cream",
+"warm-timber"
+],
+"materials": [
+"timber",
+"linen-boucle"
+],
+"mood": [
+"bright-airy",
+"calm-serene"
+],
+"form": [
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"sparse"
+],
+"pattern": [
+"plain"
+],
+"tone": [
+"warm"
+]
+},
+"organic-modern_bed2_classic": {
+"colours": [
+"white-cream",
+"beige-sand"
+],
+"materials": [
+"linen-boucle",
+"timber",
+"marble-stone"
+],
+"mood": [
+"calm-serene",
+"cosy-warm"
+],
+"form": [
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"organic-modern_bed1_classic": {
+"colours": [
+"white-cream",
+"beige-sand",
+"warm-timber"
+],
+"materials": [
+"timber",
+"linen-boucle",
+"marble-stone"
+],
+"mood": [
+"calm-serene",
+"cosy-warm"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"organic-modern_kitchen_classic": {
+"colours": [
+"beige-sand",
+"white-cream",
+"warm-timber"
+],
+"materials": [
+"timber",
+"linen-boucle"
+],
+"mood": [
+"calm-serene",
+"cosy-warm"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"organic-modern_bed2_light": {
+"colours": [
+"white-cream",
+"beige-sand"
+],
+"materials": [
+"linen-boucle",
+"timber",
+"glass-mirror",
+"plants"
+],
+"mood": [
+"calm-serene",
+"bright-airy"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"organic-modern_lounge_classic": {
+"colours": [
+"beige-sand",
+"white-cream",
+"warm-timber"
+],
+"materials": [
+"linen-boucle",
+"timber",
+"brass-gold"
+],
+"mood": [
+"calm-serene",
+"cosy-warm"
+],
+"form": [
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"parisian-apartment_bathroom_classic": {
+"colours": [
+"white-cream",
+"beige-sand",
+"deep-green"
+],
+"materials": [
+"ceramic-tile",
+"brass-gold",
+"glass-mirror",
+"plants"
+],
+"mood": [
+"elegant-classic",
+"calm-serene"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"organic-modern_sunroom_bold": {
+"colours": [
+"terracotta-rust",
+"warm-timber",
+"white-cream",
+"beige-sand"
+],
+"materials": [
+"timber",
+"linen-boucle",
+"marble-stone",
+"plants"
+],
+"mood": [
+"cosy-warm",
+"rustic-earthy"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"parisian-apartment_bed1_classic": {
+"colours": [
+"white-cream",
+"warm-timber",
+"navy"
+],
+"materials": [
+"timber",
+"brass-gold",
+"linen-boucle",
+"rattan-cane"
+],
+"mood": [
+"elegant-classic",
+"calm-serene"
+],
+"form": [
+"straight-clean",
+"ornate-detailed"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"neutral"
+]
+},
+"organic-modern_sunroom_classic": {
+"colours": [
+"white-cream",
+"beige-sand",
+"warm-timber"
+],
+"materials": [
+"timber",
+"linen-boucle",
+"rattan-cane",
+"plants"
+],
+"mood": [
+"calm-serene",
+"bright-airy"
+],
+"form": [
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"parisian-apartment_bed2_light": {
+"colours": [
+"white-cream",
+"grey",
+"beige-sand",
+"burgundy-red"
+],
+"materials": [
+"brass-gold",
+"velvet",
+"linen-boucle"
+],
+"mood": [
+"bright-airy",
+"elegant-classic"
+],
+"form": [
+"straight-clean",
+"ornate-detailed"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"plain"
+],
+"tone": [
+"neutral"
+]
+},
+"parisian-apartment_bed2_classic": {
+"colours": [
+"white-cream",
+"beige-sand",
+"deep-green",
+"warm-timber"
+],
+"materials": [
+"linen-boucle",
+"brass-gold",
+"velvet",
+"rattan-cane"
+],
+"mood": [
+"calm-serene",
+"elegant-classic"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"neutral"
+]
+},
+"parisian-apartment_kitchen_classic": {
+"colours": [
+"white-cream",
+"navy",
+"warm-timber"
+],
+"materials": [
+"timber",
+"velvet",
+"brass-gold"
+],
+"mood": [
+"elegant-classic",
+"cosy-warm"
+],
+"form": [
+"ornate-detailed",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"parisian-apartment_lounge_classic": {
+"colours": [
+"white-cream",
+"beige-sand",
+"warm-timber"
+],
+"materials": [
+"brass-gold",
+"timber",
+"marble-stone",
+"linen-boucle"
+],
+"mood": [
+"elegant-classic",
+"calm-serene"
+],
+"form": [
+"ornate-detailed",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"parisian-apartment_lounge_light": {
+"colours": [
+"white-cream",
+"beige-sand",
+"warm-timber"
+],
+"materials": [
+"brass-gold",
+"marble-stone",
+"timber",
+"linen-boucle"
+],
+"mood": [
+"elegant-classic",
+"bright-airy"
+],
+"form": [
+"curved-organic",
+"ornate-detailed"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"plain"
+],
+"tone": [
+"warm"
+]
+},
+"retro-70s_bathroom_classic": {
+"colours": [
+"terracotta-rust",
+"white-cream",
+"sage-olive",
+"mustard-yellow"
+],
+"materials": [
+"patterned-wallpaper",
+"ceramic-tile",
+"rattan-cane",
+"brass-gold"
+],
+"mood": [
+"playful-colourful",
+"cosy-warm"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"parisian-apartment_sunroom_classic": {
+"colours": [
+"white-cream",
+"blue-teal",
+"black",
+"beige-sand"
+],
+"materials": [
+"brass-gold",
+"velvet",
+"marble-stone",
+"timber"
+],
+"mood": [
+"elegant-classic",
+"bright-airy"
+],
+"form": [
+"ornate-detailed",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"neutral"
+]
+},
+"retro-70s_bed1_bold": {
+"colours": [
+"sage-olive",
+"terracotta-rust",
+"mustard-yellow",
+"white-cream"
+],
+"materials": [
+"rattan-cane",
+"timber",
+"brass-gold",
+"linen-boucle"
+],
+"mood": [
+"cosy-warm",
+"rustic-earthy"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"retro-70s_bed1_classic": {
+"colours": [
+"white-cream",
+"sage-olive",
+"terracotta-rust",
+"mustard-yellow"
+],
+"materials": [
+"timber",
+"rattan-cane",
+"velvet"
+],
+"mood": [
+"cosy-warm",
+"playful-colourful"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"retro-70s_bed1_light": {
+"colours": [
+"white-cream",
+"warm-timber",
+"sage-olive",
+"terracotta-rust"
+],
+"materials": [
+"timber",
+"linen-boucle",
+"plants"
+],
+"mood": [
+"cosy-warm",
+"calm-serene"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"retro-70s_bed2_bold": {
+"colours": [
+"terracotta-rust",
+"sage-olive",
+"mustard-yellow",
+"white-cream"
+],
+"materials": [
+"timber",
+"rattan-cane",
+"plaster-limewash"
+],
+"mood": [
+"cosy-warm",
+"eclectic-collected"
+],
+"form": [
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"retro-70s_bed2_light": {
+"colours": [
+"white-cream",
+"beige-sand",
+"terracotta-rust",
+"mustard-yellow"
+],
+"materials": [
+"timber",
+"rattan-cane",
+"patterned-wallpaper",
+"plants"
+],
+"mood": [
+"playful-colourful",
+"relaxed-casual"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"retro-70s_bed2_classic": {
+"colours": [
+"terracotta-rust",
+"mustard-yellow",
+"sage-olive",
+"beige-sand"
+],
+"materials": [
+"patterned-wallpaper",
+"rattan-cane",
+"linen-boucle",
+"timber"
+],
+"mood": [
+"cosy-warm",
+"eclectic-collected"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"retro-70s_kitchen_bold": {
+"colours": [
+"terracotta-rust",
+"warm-timber",
+"mustard-yellow",
+"white-cream"
+],
+"materials": [
+"timber",
+"rattan-cane",
+"brass-gold"
+],
+"mood": [
+"cosy-warm",
+"eclectic-collected"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"warm-low"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"retro-70s_kitchen_classic": {
+"colours": [
+"terracotta-rust",
+"sage-olive",
+"warm-timber",
+"white-cream"
+],
+"materials": [
+"rattan-cane",
+"brass-gold",
+"timber",
+"glass-mirror"
+],
+"mood": [
+"cosy-warm",
+"eclectic-collected"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"retro-70s_kitchen_light": {
+"colours": [
+"white-cream",
+"terracotta-rust",
+"mustard-yellow",
+"sage-olive"
+],
+"materials": [
+"velvet",
+"timber",
+"rattan-cane",
+"plants"
+],
+"mood": [
+"cosy-warm",
+"relaxed-casual"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"retro-70s_lounge_bold": {
+"colours": [
+"sage-olive",
+"mustard-yellow",
+"terracotta-rust",
+"warm-timber"
+],
+"materials": [
+"timber",
+"glass-mirror",
+"plants"
+],
+"mood": [
+"cosy-warm",
+"eclectic-collected"
+],
+"form": [
+"curved-organic",
+"ornate-detailed"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"retro-70s_lounge_classic": {
+"colours": [
+"terracotta-rust",
+"sage-olive",
+"mustard-yellow",
+"warm-timber"
+],
+"materials": [
+"patterned-wallpaper",
+"velvet",
+"rattan-cane",
+"timber"
+],
+"mood": [
+"playful-colourful",
+"eclectic-collected"
+],
+"form": [
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"retro-70s_sunroom_bold": {
+"colours": [
+"deep-green",
+"terracotta-rust",
+"mustard-yellow",
+"white-cream"
+],
+"materials": [
+"velvet",
+"rattan-cane",
+"plants",
+"brass-gold"
+],
+"mood": [
+"cosy-warm",
+"eclectic-collected"
+],
+"form": [
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"retro-70s_lounge_light": {
+"colours": [
+"white-cream",
+"terracotta-rust",
+"mustard-yellow",
+"sage-olive"
+],
+"materials": [
+"rattan-cane",
+"linen-boucle",
+"brass-gold",
+"plants"
+],
+"mood": [
+"bright-airy",
+"relaxed-casual"
+],
+"form": [
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"retro-70s_sunroom_classic": {
+"colours": [
+"mustard-yellow",
+"terracotta-rust",
+"sage-olive",
+"white-cream"
+],
+"materials": [
+"patterned-wallpaper",
+"linen-boucle",
+"rattan-cane",
+"plants"
+],
+"mood": [
+"playful-colourful",
+"cosy-warm"
+],
+"form": [
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"retro-70s_sunroom_light": {
+"colours": [
+"sage-olive",
+"warm-timber",
+"terracotta-rust",
+"beige-sand"
+],
+"materials": [
+"timber",
+"rattan-cane",
+"plants"
+],
+"mood": [
+"bright-airy",
+"relaxed-casual"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"scandinavian_bed1_light": {
+"colours": [
+"white-cream",
+"beige-sand",
+"warm-timber"
+],
+"materials": [
+"timber",
+"rattan-cane",
+"linen-boucle"
+],
+"mood": [
+"calm-serene",
+"cosy-warm"
+],
+"form": [
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"scandinavian_bathroom_classic": {
+"colours": [
+"white-cream",
+"beige-sand"
+],
+"materials": [
+"ceramic-tile",
+"timber",
+"glass-mirror",
+"plants"
+],
+"mood": [
+"bright-airy",
+"relaxed-casual"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"neutral"
+]
+},
+"scandinavian_bed1_classic": {
+"colours": [
+"white-cream",
+"grey",
+"beige-sand"
+],
+"materials": [
+"timber",
+"linen-boucle",
+"plants"
+],
+"mood": [
+"calm-serene",
+"bright-airy"
+],
+"form": [
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"neutral"
+]
+},
+"scandinavian_bed2_classic": {
+"colours": [
+"white-cream",
+"beige-sand",
+"warm-timber",
+"grey"
+],
+"materials": [
+"timber",
+"linen-boucle",
+"glass-mirror"
+],
+"mood": [
+"bright-airy",
+"calm-serene"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"neutral"
+]
+},
+"scandinavian_kitchen_classic": {
+"colours": [
+"white-cream",
+"warm-timber"
+],
+"materials": [
+"timber",
+"plants"
+],
+"mood": [
+"bright-airy",
+"calm-serene"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"scandinavian_bed2_light": {
+"colours": [
+"white-cream",
+"grey",
+"warm-timber"
+],
+"materials": [
+"timber",
+"linen-boucle",
+"rattan-cane"
+],
+"mood": [
+"calm-serene",
+"bright-airy"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"neutral"
+]
+},
+"scandinavian_lounge_light": {
+"colours": [
+"white-cream",
+"grey",
+"warm-timber"
+],
+"materials": [
+"timber",
+"linen-boucle",
+"plants"
+],
+"mood": [
+"calm-serene",
+"bright-airy"
+],
+"form": [
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"neutral"
+]
+},
+"scandinavian_lounge_classic": {
+"colours": [
+"white-cream",
+"grey",
+"beige-sand",
+"pink-blush"
+],
+"materials": [
+"timber",
+"linen-boucle",
+"plants"
+],
+"mood": [
+"calm-serene",
+"bright-airy"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"neutral"
+]
+},
+"scandinavian_sunroom_classic": {
+"colours": [
+"white-cream",
+"warm-timber",
+"grey",
+"pink-blush"
+],
+"materials": [
+"timber",
+"plants"
+],
+"mood": [
+"calm-serene",
+"bright-airy"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"neutral"
+]
+},
+"traditional_bathroom_classic": {
+"colours": [
+"burgundy-red",
+"navy",
+"warm-timber",
+"deep-green"
+],
+"materials": [
+"ceramic-tile",
+"brass-gold",
+"timber",
+"glass-mirror"
+],
+"mood": [
+"elegant-classic",
+"dramatic-moody"
+],
+"form": [
+"ornate-detailed",
+"straight-clean"
+],
+"light": [
+"warm-low"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"traditional_bed1_bold": {
+"colours": [
+"burgundy-red",
+"navy",
+"warm-timber",
+"white-cream"
+],
+"materials": [
+"timber",
+"brass-gold",
+"velvet"
+],
+"mood": [
+"elegant-classic",
+"cosy-warm"
+],
+"form": [
+"ornate-detailed",
+"curved-organic"
+],
+"light": [
+"warm-low"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"traditional_bed2_bold": {
+"colours": [
+"deep-green",
+"warm-timber",
+"navy",
+"white-cream"
+],
+"materials": [
+"timber",
+"velvet",
+"brass-gold"
+],
+"mood": [
+"elegant-classic",
+"cosy-warm"
+],
+"form": [
+"ornate-detailed",
+"curved-organic"
+],
+"light": [
+"warm-low"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"traditional_kitchen_classic": {
+"colours": [
+"navy",
+"warm-timber",
+"burgundy-red",
+"beige-sand"
+],
+"materials": [
+"timber",
+"brass-gold",
+"velvet"
+],
+"mood": [
+"dramatic-moody",
+"elegant-classic"
+],
+"form": [
+"ornate-detailed",
+"curved-organic"
+],
+"light": [
+"warm-low"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"traditional_bed1_classic": {
+"colours": [
+"burgundy-red",
+"navy",
+"warm-timber",
+"white-cream"
+],
+"materials": [
+"timber",
+"brass-gold",
+"velvet"
+],
+"mood": [
+"elegant-classic",
+"cosy-warm"
+],
+"form": [
+"ornate-detailed"
+],
+"light": [
+"warm-low"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"traditional_lounge_classic": {
+"colours": [
+"navy",
+"burgundy-red",
+"warm-timber",
+"deep-green"
+],
+"materials": [
+"timber",
+"leather",
+"velvet",
+"brass-gold"
+],
+"mood": [
+"elegant-classic",
+"dramatic-moody"
+],
+"form": [
+"ornate-detailed",
+"curved-organic"
+],
+"light": [
+"dark-moody"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"traditional_sunroom_classic": {
+"colours": [
+"burgundy-red",
+"deep-green",
+"navy",
+"white-cream"
+],
+"materials": [
+"timber",
+"brass-gold",
+"velvet"
+],
+"mood": [
+"elegant-classic",
+"dramatic-moody"
+],
+"form": [
+"curved-organic",
+"ornate-detailed"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"victorian-terrace_bed1_bold": {
+"colours": [
+"deep-green",
+"burgundy-red",
+"warm-timber",
+"white-cream"
+],
+"materials": [
+"timber",
+"velvet",
+"brass-gold"
+],
+"mood": [
+"elegant-classic",
+"cosy-warm"
+],
+"form": [
+"ornate-detailed",
+"curved-organic"
+],
+"light": [
+"warm-low"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"victorian-terrace_bathroom_classic": {
+"colours": [
+"deep-green",
+"burgundy-red",
+"warm-timber",
+"white-cream"
+],
+"materials": [
+"ceramic-tile",
+"brass-gold",
+"timber",
+"glass-mirror"
+],
+"mood": [
+"elegant-classic",
+"eclectic-collected"
+],
+"form": [
+"straight-clean",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"traditional_bed2_classic": {
+"colours": [
+"white-cream",
+"warm-timber",
+"navy",
+"burgundy-red"
+],
+"materials": [
+"timber",
+"velvet",
+"brass-gold",
+"leather"
+],
+"mood": [
+"elegant-classic",
+"cosy-warm"
+],
+"form": [
+"ornate-detailed",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"victorian-terrace_bed1_classic": {
+"colours": [
+"white-cream",
+"burgundy-red",
+"warm-timber",
+"deep-green"
+],
+"materials": [
+"timber",
+"velvet",
+"brass-gold"
+],
+"mood": [
+"elegant-classic",
+"cosy-warm"
+],
+"form": [
+"curved-organic",
+"ornate-detailed"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"victorian-terrace_bed2_bold": {
+"colours": [
+"burgundy-red",
+"warm-timber",
+"deep-green",
+"white-cream"
+],
+"materials": [
+"timber",
+"leather",
+"velvet",
+"brass-gold"
+],
+"mood": [
+"dramatic-moody",
+"elegant-classic"
+],
+"form": [
+"curved-organic",
+"ornate-detailed"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"victorian-terrace_bed2_classic": {
+"colours": [
+"burgundy-red",
+"deep-green",
+"white-cream"
+],
+"materials": [
+"timber",
+"brass-gold",
+"velvet"
+],
+"mood": [
+"elegant-classic",
+"cosy-warm"
+],
+"form": [
+"ornate-detailed",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"victorian-terrace_bed2_light": {
+"colours": [
+"white-cream",
+"beige-sand",
+"warm-timber"
+],
+"materials": [
+"timber",
+"brass-gold",
+"linen-boucle"
+],
+"mood": [
+"calm-serene",
+"elegant-classic"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"victorian-terrace_kitchen_bold": {
+"colours": [
+"deep-green",
+"burgundy-red",
+"warm-timber",
+"white-cream"
+],
+"materials": [
+"timber",
+"velvet",
+"brass-gold"
+],
+"mood": [
+"elegant-classic",
+"dramatic-moody"
+],
+"form": [
+"ornate-detailed",
+"curved-organic"
+],
+"light": [
+"warm-low"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"plain"
+],
+"tone": [
+"warm"
+]
+},
+"victorian-terrace_kitchen_light": {
+"colours": [
+"white-cream",
+"warm-timber",
+"deep-green",
+"beige-sand"
+],
+"materials": [
+"timber",
+"velvet",
+"brass-gold",
+"plants"
+],
+"mood": [
+"elegant-classic",
+"cosy-warm"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"victorian-terrace_lounge_bold": {
+"colours": [
+"deep-green",
+"burgundy-red",
+"warm-timber",
+"beige-sand"
+],
+"materials": [
+"timber",
+"brass-gold",
+"velvet",
+"leather"
+],
+"mood": [
+"elegant-classic",
+"cosy-warm"
+],
+"form": [
+"ornate-detailed",
+"curved-organic"
+],
+"light": [
+"warm-low"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"victorian-terrace_lounge_light": {
+"colours": [
+"white-cream",
+"warm-timber",
+"pink-blush"
+],
+"materials": [
+"timber",
+"brass-gold",
+"velvet"
+],
+"mood": [
+"elegant-classic",
+"calm-serene"
+],
+"form": [
+"curved-organic",
+"ornate-detailed"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"victorian-terrace_bed1_light": {
+"colours": [
+"white-cream",
+"warm-timber",
+"deep-green",
+"terracotta-rust"
+],
+"materials": [
+"timber",
+"brass-gold",
+"velvet"
+],
+"mood": [
+"elegant-classic",
+"calm-serene"
+],
+"form": [
+"ornate-detailed",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"victorian-terrace_sunroom_classic": {
+"colours": [
+"deep-green",
+"burgundy-red",
+"white-cream",
+"warm-timber"
+],
+"materials": [
+"timber",
+"brass-gold",
+"velvet",
+"plants"
+],
+"mood": [
+"elegant-classic",
+"cosy-warm"
+],
+"form": [
+"ornate-detailed",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"victorian-terrace_sunroom_bold": {
+"colours": [
+"burgundy-red",
+"warm-timber",
+"deep-green",
+"white-cream"
+],
+"materials": [
+"timber",
+"brass-gold"
+],
+"mood": [
+"elegant-classic",
+"cosy-warm"
+],
+"form": [
+"ornate-detailed",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"victorian-terrace_kitchen_classic": {
+"colours": [
+"deep-green",
+"warm-timber",
+"burgundy-red",
+"white-cream"
+],
+"materials": [
+"timber",
+"velvet",
+"brass-gold"
+],
+"mood": [
+"elegant-classic",
+"cosy-warm"
+],
+"form": [
+"ornate-detailed",
+"straight-clean"
+],
+"light": [
+"warm-low"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"victorian-terrace_sunroom_light": {
+"colours": [
+"sage-olive",
+"white-cream",
+"warm-timber"
+],
+"materials": [
+"timber",
+"brass-gold",
+"plants"
+],
+"mood": [
+"calm-serene",
+"elegant-classic"
+],
+"form": [
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"plain"
+],
+"tone": [
+"neutral"
+]
+},
+"victorian-terrace_lounge_classic": {
+"colours": [
+"deep-green",
+"burgundy-red",
+"warm-timber",
+"white-cream"
+],
+"materials": [
+"timber",
+"velvet",
+"brass-gold"
+],
+"mood": [
+"dramatic-moody",
+"elegant-classic"
+],
+"form": [
+"ornate-detailed",
+"curved-organic"
+],
+"light": [
+"dark-moody"
+],
+"density": [
+"layered-full"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"warm"
+]
+},
+"hollywood-regency_bed1_light": {
+"colours": [
+"white-cream",
+"beige-sand",
+"sage-olive",
+"black"
+],
+"materials": [
+"velvet",
+"brass-gold",
+"linen-boucle"
+],
+"mood": [
+"calm-serene",
+"elegant-classic"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"hollywood-regency_bed2_bold": {
+"colours": [
+"deep-green",
+"black",
+"pink-blush",
+"white-cream"
+],
+"materials": [
+"velvet",
+"brass-gold",
+"glass-mirror"
+],
+"mood": [
+"luxurious-glam",
+"dramatic-moody"
+],
+"form": [
+"ornate-detailed",
+"curved-organic"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"cool"
+]
+},
+"hollywood-regency_bed2_light": {
+"colours": [
+"white-cream",
+"deep-green",
+"pink-blush"
+],
+"materials": [
+"velvet",
+"brass-gold",
+"glass-mirror"
+],
+"mood": [
+"luxurious-glam",
+"elegant-classic"
+],
+"form": [
+"straight-clean",
+"ornate-detailed"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"hollywood-regency_kitchen_light": {
+"colours": [
+"white-cream",
+"sage-olive",
+"warm-timber"
+],
+"materials": [
+"timber",
+"velvet",
+"brass-gold",
+"marble-stone"
+],
+"mood": [
+"elegant-classic",
+"luxurious-glam"
+],
+"form": [
+"curved-organic",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"hollywood-regency_sunroom_light": {
+"colours": [
+"white-cream",
+"beige-sand",
+"warm-timber",
+"pink-blush"
+],
+"materials": [
+"timber",
+"brass-gold",
+"velvet",
+"plants"
+],
+"mood": [
+"bright-airy",
+"elegant-classic"
+],
+"form": [
+"straight-clean",
+"ornate-detailed"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"textured"
+],
+"tone": [
+"warm"
+]
+},
+"hollywood-regency_bed1_bold": {
+"colours": [
+"deep-green",
+"black",
+"white-cream",
+"pink-blush"
+],
+"materials": [
+"velvet",
+"brass-gold",
+"glass-mirror"
+],
+"mood": [
+"luxurious-glam",
+"dramatic-moody"
+],
+"form": [
+"angular-geometric",
+"straight-clean"
+],
+"light": [
+"bright-natural"
+],
+"density": [
+"balanced"
+],
+"pattern": [
+"bold-pattern"
+],
+"tone": [
+"neutral"
+]
 }
 }

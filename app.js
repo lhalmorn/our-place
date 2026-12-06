@@ -1,8 +1,11 @@
 (function () {
 'use strict';
 const DATA = window.DATA, styles = DATA.styles, images = DATA.images, vocab = DATA.vocab || {};
-const ROOMS = ['living', 'bedroom', 'dining', 'kitchen', 'bathroom'];
-const ROOMNAME = { living: 'Living room', bedroom: 'Bedroom', dining: 'Dining room', kitchen: 'Kitchen', bathroom: 'Bathroom' };
+// every card is a restyled photo of OUR flat: style x room x variant (classic / light / bold)
+const ROOMS = ['lounge', 'kitchen', 'bed1', 'sunroom', 'bed2', 'bathroom'];
+const ROOMNAME = { lounge: 'Lounge', kitchen: 'Kitchen & dining', bed1: 'Main bedroom', sunroom: 'Sunroom / study', bed2: 'Second bedroom', bathroom: 'Bathroom' };
+const VARS = ['classic', 'light', 'bold'];
+const VARNAME = { classic: 'Classic', light: 'Light & airy', bold: 'Bold & rich' };
 const NAMES = ['Lochie', 'Eleanor'];
 const SID = styles.map(s => s.id).sort();            // stable order (pool bitmask)
 const S = {}; styles.forEach(s => S[s.id] = s);
@@ -21,9 +24,9 @@ const lovesLeft = () => Math.max(0, SUPERLIKES - lovesUsed());
 // ---------- attributes (tagged once, offline): colours, materials, mood, shapes, light, fullness, pattern, tone ----------
 const ATTR = [], AIDX = {}, ALABEL = {}, AFACET = {};
 IMGS.forEach(im => (im.a || []).forEach(a => { if (!(a in AIDX)) { AIDX[a] = ATTR.length; ATTR.push(a); const p = a.split(':'); AFACET[a] = p[0]; ALABEL[a] = (vocab[p[0]] && vocab[p[0]].values[p[1]]) || p[1]; } }));
-const nS = SID.length, nR = ROOMS.length, nA = ATTR.length, DIM = nS + nR + nA;
+const nS = SID.length, nR = ROOMS.length, nV = VARS.length, nA = ATTR.length, AOFF = nS + nR + nV, DIM = AOFF + nA;
 const SIDX = {}; SID.forEach((s, i) => SIDX[s] = i);
-const FEAT = IMGS.map(im => [SIDX[im.style], nS + ROOMS.indexOf(im.room)].concat((im.a || []).map(a => nS + nR + AIDX[a])));
+const FEAT = IMGS.map(im => [SIDX[im.style], nS + ROOMS.indexOf(im.room), nS + nR + VARS.indexOf(im.variant)].concat((im.a || []).map(a => AOFF + AIDX[a])));
 const SUPPORT = new Array(nA).fill(0); IMGS.forEach(im => (im.a || []).forEach(a => SUPPORT[AIDX[a]]++));
 
 // styles that sit well together (used for the "one style, or a blend?" call)
@@ -95,7 +98,7 @@ function fit(samples) {
 function samplesFor(votes, why) {
   const out = [];
   for (const id in votes) { const v = votes[id], i = IDX[id]; if (i === undefined) continue; out.push({ x: FEAT[i], y: v === 0 ? 0 : 1, w: v === 2 ? 2 : 1 }); }
-  for (const id in (why || {})) (why[id] || []).forEach(a => { if (a in AIDX) out.push({ x: [nS + nR + AIDX[a]], y: 1, w: 1.5 }); });   // "what drew you in" chips
+  for (const id in (why || {})) (why[id] || []).forEach(a => { if (a in AIDX) out.push({ x: [AOFF + AIDX[a]], y: 1, w: 1.5 }); });   // "what drew you in" chips
   return out;
 }
 const predict = (w, i) => { let z = w[DIM]; for (const k of FEAT[i]) z += w[k]; return sigmoid(z); };
@@ -113,12 +116,12 @@ function seededShuffle(arr, seed) {
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
-function calibration() {
-  const pool = st.pool.slice().sort(), m = pool.length;
-  const rounds = Math.min(5, m >= 20 ? 1 : Math.ceil(20 / m));
+function calibration() {   // warm-up: one classic image per style (rooms rotated), the same for both of you
   const list = [];
-  for (let r = 0; r < rounds; r++) pool.forEach((sid, i) => list.push(sid + '_' + ROOMS[(i + r * 2) % 5]));
-  return seededShuffle(Array.from(new Set(list)), 20261206);
+  SID.forEach((sid, i) => {
+    for (let k = 0; k < nR; k++) { const id = sid + '_' + ROOMS[(i + k) % nR] + '_classic'; if (id in IDX) { list.push(id); break; } }
+  });
+  return seededShuffle(list, 20261206);
 }
 function nextImage() {
   for (const id of calibration()) if (!(id in st.votes)) return IMGS[IDX[id]];            // warm-up: identical for both of you
@@ -148,7 +151,13 @@ function personProfile(votes, why) {
   SID.forEach(sid => { const a = byStyle[sid]; scores[sid] = a.reduce((t, im) => t + imageScore(w, votes, im.id), 0) / a.length; });
   return { w, scores, n: Object.keys(votes).length };
 }
-function attrRows(w) { return ATTR.map((a, i) => ({ a, n: SUPPORT[i], v: w[nS + nR + i] })).filter(r => r.n >= 4); }
+function attrRows(w) { return ATTR.map((a, i) => ({ a, n: SUPPORT[i], v: w[AOFF + i] })).filter(r => r.n >= 4); }
+// which version of the styles someone leans to (classic / light / bold): the learned weight per variant, centred
+function lean(p) {
+  const v = VARS.map((_, k) => p.w[nS + nR + k]), m = v.reduce((a, b) => a + b, 0) / v.length, c = v.map(x => x - m);
+  const k = c.indexOf(Math.max(...c));
+  return c[k] > 0.12 ? VARS[k] : null;
+}
 function insights(pa, pb) {
   const A = attrRows(pa.w), B = pb ? attrRows(pb.w) : null;
   if (!B) return { loves: A.filter(r => r.v > 0.04).sort((p, q) => q.v - p.v).slice(0, 7), avoids: A.filter(r => r.v < -0.04).sort((p, q) => p.v - q.v).slice(0, 5) };
@@ -217,7 +226,8 @@ const el = (html) => { const d = document.createElement('div'); d.innerHTML = ht
 function go(screen) { st.screen = screen; queue = null; curImg = null; save(); render(); }
 function render() {
   app.innerHTML = '';
-  const fn = { welcome: rWelcome, pool: rPool, swipe: rSwipe, results: rResults }[st.screen] || rWelcome;
+  if (st.screen === 'pool') st.screen = 'swipe';      // the style picker is gone: everything we have is in
+  const fn = { welcome: rWelcome, swipe: rSwipe, results: rResults }[st.screen] || rWelcome;
   fn();
   if (sheet) app.appendChild(sheet);
 }
@@ -233,38 +243,17 @@ function switchTo(name) {
 }
 function rWelcome() {
   const w = el(`<div class="welcome"><h1>Our Place</h1>
-    <p class="muted">Swipe through rooms in lots of design styles. We'll find the style you both love.</p>
+    <p class="muted">Swipe through our own flat, restyled in lots of design styles. We'll find the style you both love.</p>
     <h3>Who's swiping on this phone?</h3><div class="who">${NAMES.map(n => `<button data-n="${n}" style="${n === st.me ? 'border-color:var(--accent)' : ''}">${n}${n === st.me ? '<br><span class="small muted">current</span>' : ''}</button>`).join('')}</div>
     <p class="small muted">Swipe on your own. You won't see each other's answers until you've both finished. Your swipes save as you go. Right = like, left = not for me, up = super like.</p>
     ${st.me ? '<button class="btn ghost" id="back">← Back to swiping</button>' : ''}</div>`);
   w.querySelectorAll('[data-n]').forEach(b => b.onclick = () => {
     switchTo(b.dataset.n);
     if (!st.sid) { st.sid = randomSid(); history.replaceState(null, '', location.pathname + '?s=' + st.sid); }   // new private session
-    st.screen = Object.keys(st.votes).length ? 'swipe' : 'pool'; queue = null; curImg = null; save(); render(); startSync();
+    st.screen = 'swipe'; queue = null; curImg = null; save(); render(); startSync();
   });
   const back = w.querySelector('#back'); if (back) back.onclick = () => go('swipe');
   app.appendChild(w);
-}
-
-function rPool() {
-  const p = el(`<div><h2>Which styles are in?</h2>
-    <p class="muted small">Tap to include or leave out. You can change this any time.</p>
-    <div style="margin:8px 0"><button class="btn small ghost" id="all">Select all</button><button class="btn small ghost" id="none">Clear</button></div>
-    <div class="grid" id="g"></div>
-    <div class="panel small"><b>Invite your partner</b><br>Send them this private link. They'll join your session with the same styles. You each swipe on your own, and the combined ranking appears once you've both tapped "I'm done".<br><button class="btn small ghost" id="cp">Copy invite link</button></div>
-    <div class="sticky"><button class="btn" id="go">Start swiping (<span id="cnt"></span> styles)</button></div></div>`);
-  const g = p.querySelector('#g');
-  styles.slice().sort((a, b) => a.name.localeCompare(b.name)).forEach(s => {
-    const t = el(`<button class="tile ${st.pool.includes(s.id) ? 'on' : ''}" data-id="${s.id}"><img loading="lazy" src="thumb/${s.id}.jpg" alt=""><span>${s.name}</span></button>`);
-    t.onclick = () => { st.pool = st.pool.includes(s.id) ? st.pool.filter(x => x !== s.id) : st.pool.concat(s.id); save(); t.classList.toggle('on'); upd(); };
-    g.appendChild(t);
-  });
-  const upd = () => { p.querySelector('#cnt').textContent = st.pool.length; p.querySelector('#go').disabled = st.pool.length < 3; };
-  p.querySelector('#all').onclick = () => { st.pool = SID.slice(); save(); render(); };
-  p.querySelector('#none').onclick = () => { st.pool = []; save(); render(); };
-  p.querySelector('#cp').onclick = () => copy(st.sid ? inviteLink() : base(), 'Invite link copied');
-  p.querySelector('#go').onclick = () => go('swipe');
-  upd(); app.appendChild(p);
 }
 
 // ---- image preloading: keep references so the browser keeps them decoded; warm the next cards well ahead of the swipe ----
@@ -391,20 +380,20 @@ function undo() {
 document.addEventListener('keydown', e => {
   if (st.screen !== 'swipe' || sheet || cardLock) return;
   const card = document.querySelector('.card:not(.next)'); if (!card) return;
-  const id = (card.style.backgroundImage.match(/img\/[^/]+\/([^.]+)\.jpg/) || [])[1]; const im = id && IMGS[IDX[id]];
+  const m = card.style.backgroundImage.match(/flat\/[^"')]+\.jpg/); const im = m && IMGS.find(x => x.src === m[0]);
   if (!im) return;
   if (e.key === 'ArrowRight') fly(card, im, 1); else if (e.key === 'ArrowLeft') fly(card, im, 0); else if (e.key === 'ArrowUp') fly(card, im, 2); else if (e.key === 'Backspace') undo();
 });
 
 function openMenu() {
   sheet = el(`<div class="modal"><div class="sheet"><h3 style="margin-top:0">Menu · ${st.me}</h3>
-    <button class="btn ghost" id="m1">📊 My results so far</button><button class="btn ghost" id="m2">🎛 Change style pool</button>
+    <button class="btn ghost" id="m1">📊 My results so far</button>${sync() && st.sid ? '<button class="btn ghost" id="m2">🔗 Copy invite link for your partner</button>' : ''}
     <button class="btn ghost" id="m6">👤 Switch person (now ${st.me})</button><button class="btn ghost" id="m4">🗑 Reset my swipes</button>
     <button class="btn ghost" id="m5">Close</button></div></div>`);
   const close = () => { sheet = null; render(); };
   sheet.onclick = e => { if (e.target === sheet) close(); };
   sheet.querySelector('#m1').onclick = () => { sheet = null; go('results'); };
-  sheet.querySelector('#m2').onclick = () => { sheet = null; go('pool'); };
+  const m2 = sheet.querySelector('#m2'); if (m2) m2.onclick = () => { copy(inviteLink(), 'Invite link copied. Send it to your partner.'); };
   sheet.querySelector('#m4').onclick = () => { if (confirm('Delete all of your swipes on this phone?')) { st.votes = {}; st.order = []; st.why = {}; st.done = false; sheet = null; go('swipe'); } };
   sheet.querySelector('#m6').onclick = () => { sheet = null; go('welcome'); };
   sheet.querySelector('#m5').onclick = close;
@@ -433,6 +422,11 @@ function flatBlock(sid) {
   const vs = ['classic', 'light', 'bold'].filter(v => f[v]);
   const cur = flatVar[sid] && f[flatVar[sid]] ? flatVar[sid] : vs[0];
   return `<div class="tabs vt">${vs.map(v => `<button data-fv="${sid}|${v}" class="${v === cur ? 'on' : ''}">${FVNAME[v]}</button>`).join('')}</div><div class="strip flat">${flatStrip(sid, cur)}</div>`;
+}
+function leanLine(view, me, pp, names) {
+  const one = (p, n) => { const l = lean(p); return l ? `${n} leans ${VARNAME[l].toLowerCase()}` : `${n} has no strong lean between classic, light and bold`; };
+  const txt = view === 'both' && pp ? one(me, names.me) + '; ' + one(pp, names.pt) : one(view === 'pt' && pp ? pp : me, view === 'pt' ? names.pt : names.me);
+  return `<p class="small muted" style="margin:6px 0 0">${txt}.</p>`;
 }
 function rResults() {
   const pt = st.partner, done = Object.keys(st.votes).length;
@@ -484,8 +478,8 @@ function rResults() {
 
   const r = el(`<div><div class="top"><button class="icon" id="back">←</button><h2 style="margin:0;flex:1">${unlocked ? 'Your shared taste' : 'Your taste so far'}</h2></div>
     ${tabs}${status}
-    <div class="hero"><img src="${FLAT[top] ? `flat/${top}/lounge__${FLAT[top].classic ? 'classic' : Object.keys(FLAT[top])[0]}.jpg` : heroImg.src}" alt=""><div><div class="muted small">#1 ${view === 'both' ? 'for you both' : 'pick'} · ${pct(sc[top])}%</div><h2 style="margin:2px 0 4px">${S[top].name}</h2><div class="muted small">${S[top].essence}</div></div></div>
-    <div class="panel"><b>${verdict}</b></div>
+    <div class="hero"><img src="${heroImg.src}" alt=""><div><div class="muted small">#1 ${view === 'both' ? 'for you both' : 'pick'} · ${pct(sc[top])}%</div><h2 style="margin:2px 0 4px">${S[top].name}</h2><div class="muted small">${S[top].essence}</div></div></div>
+    <div class="panel"><b>${verdict}</b>${leanLine(view, me, pp, names)}</div>
     ${insHtml}
     <h3>All styles, ranked</h3><p class="muted small">Tap a style to see our own flat in it, in classic, light and bold versions.</p>
     <div class="ranklist">${list}</div>
