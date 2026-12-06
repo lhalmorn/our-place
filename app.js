@@ -130,12 +130,23 @@ function render() {
   if (sheet) app.appendChild(sheet);
 }
 
+// each person's swipes are kept separately on the phone, so one phone can switch between you without losing anything
+function stash() { if (st.me) { st.profiles = st.profiles || {}; st.profiles[st.me] = { votes: st.votes, order: st.order, log: st.log || [] }; } }
+function switchTo(name) {
+  if (name !== st.me) {
+    stash(); const p = (st.profiles || {})[name];
+    st.me = name; st.votes = p ? p.votes : {}; st.order = p ? p.order : []; st.log = p ? p.log : [];
+    if (st.partner && st.partner.name === name) st.partner = null;
+  }
+}
 function rWelcome() {
   const w = el(`<div class="welcome"><h1>Our Place</h1>
     <p class="muted">Swipe through rooms in lots of design styles. We'll find the style you both love.</p>
-    <h3>Who's swiping on this phone?</h3><div class="who">${NAMES.map(n => `<button data-n="${n}">${n}</button>`).join('')}</div>
-    <p class="small muted">Your swipes are saved on this phone. Right = like, left = not for me, up = love it.</p></div>`);
-  w.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { st.me = b.dataset.n; st.screen = Object.keys(st.votes).length ? 'swipe' : 'pool'; save(); render(); });
+    <h3>Who's swiping on this phone?</h3><div class="who">${NAMES.map(n => `<button data-n="${n}" style="${n === st.me ? 'border-color:var(--accent)' : ''}">${n}${n === st.me ? '<br><span class="small muted">current</span>' : ''}</button>`).join('')}</div>
+    <p class="small muted">Your swipes are saved on this phone as you go, separately for each person. Right = like, left = not for me, up = super like.</p>
+    ${st.me ? '<button class="btn ghost" id="back">← Back to swiping</button>' : ''}</div>`);
+  w.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { switchTo(b.dataset.n); st.screen = Object.keys(st.votes).length ? 'swipe' : 'pool'; queue = null; curImg = null; save(); render(); });
+  const back = w.querySelector('#back'); if (back) back.onclick = () => go('swipe');
   app.appendChild(w);
 }
 
@@ -273,7 +284,7 @@ document.addEventListener('keydown', e => {
 function openMenu() {
   sheet = el(`<div class="modal"><div class="sheet"><h3 style="margin-top:0">Menu · ${st.me}</h3>
     <button class="btn ghost" id="m1">📊 See results</button><button class="btn ghost" id="m2">🎛 Change style pool</button>
-    <button class="btn ghost" id="m3">🔁 Send my swipes to partner</button><button class="btn ghost" id="m4">🗑 Reset my swipes</button>
+    <button class="btn ghost" id="m3">🔁 Send my swipes to partner</button><button class="btn ghost" id="m6">👤 Switch person (now ${st.me})</button><button class="btn ghost" id="m4">🗑 Reset my swipes</button>
     <button class="btn ghost" id="m5">Close</button></div></div>`);
   const close = () => { sheet = null; render(); };
   sheet.onclick = e => { if (e.target === sheet) close(); };
@@ -281,6 +292,7 @@ function openMenu() {
   sheet.querySelector('#m2').onclick = () => { sheet = null; go('pool'); };
   sheet.querySelector('#m3').onclick = () => { shareMine(); };
   sheet.querySelector('#m4').onclick = () => { if (confirm('Delete all of your swipes on this phone?')) { st.votes = {}; st.order = []; sheet = null; go('swipe'); } };
+  sheet.querySelector('#m6').onclick = () => { sheet = null; go('welcome'); };
   sheet.querySelector('#m5').onclick = close;
   app.appendChild(sheet);
 }
