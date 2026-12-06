@@ -1,6 +1,6 @@
 (function () {
 'use strict';
-const { styles, images } = window.DATA;
+const DATA = window.DATA, styles = DATA.styles, images = DATA.images, vocab = DATA.vocab || {};
 const ROOMS = ['living', 'bedroom', 'dining', 'kitchen', 'bathroom'];
 const ROOMNAME = { living: 'Living room', bedroom: 'Bedroom', dining: 'Dining room', kitchen: 'Kitchen', bathroom: 'Bathroom' };
 const NAMES = ['Lochie', 'Eleanor'];
@@ -11,11 +11,20 @@ const IDX = {}; IMGS.forEach((im, i) => IDX[im.id] = i);
 const byStyle = {}; IMGS.forEach(im => (byStyle[im.style] = byStyle[im.style] || []).push(im));
 const KEY = 'ourplace.v1';
 const EXPLORE = 0.2;           // share of swipes that deliberately explore under-seen styles
-const MARGIN = 0.07;           // lead needed for a single-style recommendation
-const GOAL = 70;               // suggested swipes before looking at results
-const SUPERLIKES = 3;          // "love it" swipes each person gets (undo refunds one)
+const MARGIN = 0.06;           // lead needed for a single-style recommendation
+const GOAL = 70;               // suggested swipes for solid results
+const MIN_DONE = 40;           // swipes before "I'm done" unlocks
+const SUPERLIKES = 3;          // super likes each person gets (undo refunds one; a full set can be swapped)
 const lovesUsed = () => Object.values(st.votes).filter(v => v === 2).length;
 const lovesLeft = () => Math.max(0, SUPERLIKES - lovesUsed());
+
+// ---------- attributes (tagged once, offline): colours, materials, mood, shapes, light, fullness, pattern, tone ----------
+const ATTR = [], AIDX = {}, ALABEL = {}, AFACET = {};
+IMGS.forEach(im => (im.a || []).forEach(a => { if (!(a in AIDX)) { AIDX[a] = ATTR.length; ATTR.push(a); const p = a.split(':'); AFACET[a] = p[0]; ALABEL[a] = (vocab[p[0]] && vocab[p[0]].values[p[1]]) || p[1]; } }));
+const nS = SID.length, nR = ROOMS.length, nA = ATTR.length, DIM = nS + nR + nA;
+const SIDX = {}; SID.forEach((s, i) => SIDX[s] = i);
+const FEAT = IMGS.map(im => [SIDX[im.style], nS + ROOMS.indexOf(im.room)].concat((im.a || []).map(a => nS + nR + AIDX[a])));
+const SUPPORT = new Array(nA).fill(0); IMGS.forEach(im => (im.a || []).forEach(a => SUPPORT[AIDX[a]]++));
 
 // styles that sit well together (used for the "one style, or a blend?" call)
 const COMPAT = [['art-deco', 'hollywood-regency'], ['mid-century', 'mid-century-modern'], ['mid-century', 'scandinavian'], ['scandinavian', 'japandi'],
@@ -26,10 +35,12 @@ const COMPAT = [['art-deco', 'hollywood-regency'], ['mid-century', 'mid-century-
   ['contemporary', 'mid-century-modern'], ['traditional', 'victorian-terrace'], ['mediterranean', 'australian-coastal'], ['art-deco', 'parisian-apartment']];
 const compat = (a, b) => COMPAT.some(p => (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a));
 
-let st = load() || { me: null, screen: 'welcome', pool: SID.slice(), votes: {}, order: [], partner: null };
-let sheet = null, cardLock = false, queue = null, curImg = null;   // queue = the planned next image (so the preview card matches what appears)
+let st = load() || { me: null, screen: 'welcome', pool: SID.slice(), votes: {}, order: [], why: {}, done: false, partner: null };
+if (!st.why) st.why = {};
+let sheet = null, cardLock = false, queue = null, curImg = null, resView = 'both', resTouched = false;
 
 function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+
 // ---------- shared database sync (Firestore, via sync.js). Everything still works offline: each phone keeps its own copy. ----------
 function sync() { return window.SYNC && window.SYNC.ready ? window.SYNC : null; }
 function localSave() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
@@ -37,7 +48,7 @@ let pushT = null;
 function schedulePush() { clearTimeout(pushT); pushT = setTimeout(syncPlayer, 500); }
 function syncPlayer() {
   const s = sync(); if (!s || !st.sid || !st.me) return;
-  s.pushPlayer(st.sid, st.me, st.votes, st.pool).catch(() => {});
+  s.pushPlayer(st.sid, st.me, st.votes, st.pool, st.why, st.done).catch(() => {});
   if (st.screen === 'pool') s.pushPool(st.sid, st.pool).catch(() => {});
 }
 function syncEvent(ev) { const s = sync(); if (s && st.sid && st.me) s.pushSwipe(st.sid, st.me, ev).catch(() => {}); }
@@ -47,18 +58,47 @@ function startSync() {
   const s = sync(); if (!s || !st.sid || !st.me) return;
   unsubs.forEach(u => { try { u(); } catch (e) {} }); unsubs = [];
   s.getPlayer(st.sid, st.me).then(d => {                       // new phone, same person: get your swipes back
-    if (d && d.votes && Object.keys(d.votes).length > Object.keys(st.votes).length) { st.votes = d.votes; st.order = Object.keys(d.votes); curImg = null; queue = null; localSave(); render(); }
-    else syncPlayer();
+    if (d && d.votes && Object.keys(d.votes).length > Object.keys(st.votes).length) {
+      st.votes = d.votes; st.order = Object.keys(d.votes); st.why = d.why || {}; st.done = !!d.done; curImg = null; queue = null; localSave(); render();
+    } else syncPlayer();
   }).catch(() => {});
   unsubs.push(s.watchSession(st.sid, d => { if (d && d.pool && !Object.keys(st.votes).length) { st.pool = d.pool.filter(x => S[x]); localSave(); } }));
   NAMES.filter(n => n !== st.me).forEach(n => unsubs.push(s.watchPlayer(st.sid, n, d => {
-    if (d && d.votes) { st.partner = { name: n, pool: d.pool || SID, votes: d.votes }; localSave(); if (st.screen === 'results') render(); }
+    if (d && d.votes) { st.partner = { name: n, pool: d.pool || SID, votes: d.votes, why: d.why || {}, done: !!d.done, synced: true }; localSave(); if (st.screen === 'results') render(); }
   })));
 }
 window.addEventListener('sync-ready', startSync);
 function save() { localSave(); schedulePush(); }
 
-// ---------- maths ----------
+// ---------- the taste model: tiny logistic regression over style + room + attributes, trained only on YOUR OWN swipes (blind) ----------
+const sigmoid = z => 1 / (1 + Math.exp(-z));
+function fit(samples) {
+  const w = new Float64Array(DIM + 1), g = new Float64Array(DIM + 1);
+  let N = 0; samples.forEach(s => N += s.w); N = Math.max(1, N);
+  const lam = 0.04, lr = 1.5;
+  for (let it = 0; it < 80; it++) {
+    g.fill(0);
+    for (const s of samples) { let z = w[DIM]; for (const i of s.x) z += w[i]; const e = (sigmoid(z) - s.y) * s.w; for (const i of s.x) g[i] += e; g[DIM] += e; }
+    for (let j = 0; j < DIM; j++) w[j] -= lr * (g[j] / N + lam * w[j]);
+    w[DIM] -= lr * g[DIM] / N;
+  }
+  return w;
+}
+function samplesFor(votes, why) {
+  const out = [];
+  for (const id in votes) { const v = votes[id], i = IDX[id]; if (i === undefined) continue; out.push({ x: FEAT[i], y: v === 0 ? 0 : 1, w: v === 2 ? 2 : 1 }); }
+  for (const id in (why || {})) (why[id] || []).forEach(a => { if (a in AIDX) out.push({ x: [nS + nR + AIDX[a]], y: 1, w: 1.5 }); });   // "what drew you in" chips
+  return out;
+}
+const predict = (w, i) => { let z = w[DIM]; for (const k of FEAT[i]) z += w[k]; return sigmoid(z); };
+function ensemble(votes, why, K) {
+  const base = samplesFor(votes, why), models = [];
+  for (let k = 0; k < (K || 5); k++) models.push(fit(base.map(() => base[Math.floor(Math.random() * base.length)])));
+  return models;
+}
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+// ---------- choosing the next image ----------
 function seededShuffle(arr, seed) {
   const a = arr.slice(); let s = seed;
   const rnd = () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296;
@@ -72,41 +112,49 @@ function calibration() {
   for (let r = 0; r < rounds; r++) pool.forEach((sid, i) => list.push(sid + '_' + ROOMS[(i + r * 2) % 5]));
   return seededShuffle(Array.from(new Set(list)), 20261206);
 }
-function posterior(sid, votes) {
-  let a = 1, b = 1, n = 0, likes = 0, loves = 0, nopes = 0;
-  (byStyle[sid] || []).forEach(im => {
-    const v = votes[im.id]; if (v === undefined) return; n++;
-    if (v === 0) { b += 1; nopes++; } else if (v === 1) { a += 1; likes++; } else { a += 2; loves++; }
-  });
-  return { a, b, n, likes, loves, nopes, mean: a / (a + b) };
-}
-const randn = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
-const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 function nextImage() {
-  for (const id of calibration()) if (!(id in st.votes)) return IMGS[IDX[id]];
-  const pool = st.pool.filter(sid => byStyle[sid].some(im => !(im.id in st.votes)));
-  if (!pool.length) return null;
-  const post = {}; pool.forEach(s => post[s] = posterior(s, st.votes));
-  let sid;
-  if (Math.random() < EXPLORE) {
-    const minN = Math.min(...pool.map(s => post[s].n));
-    sid = pick(pool.filter(s => post[s].n === minN));
-  } else {
-    let best = -Infinity;
-    pool.forEach(s => {
-      const p = post[s], t = p.a + p.b, sd = Math.sqrt(p.a * p.b / (t * t * (t + 1)));
-      const sample = p.mean + sd * randn();
-      if (sample > best) { best = sample; sid = s; }
-    });
+  for (const id of calibration()) if (!(id in st.votes)) return IMGS[IDX[id]];            // warm-up: identical for both of you
+  const un = IMGS.filter(im => !(im.id in st.votes) && st.pool.includes(im.style));
+  if (!un.length) return null;
+  const recentR = st.order.slice(-3).map(id => IMGS[IDX[id]].room), recentS = st.order.slice(-2).map(id => IMGS[IDX[id]].style);
+  const models = ensemble(st.votes, st.why, 5);
+  const sc = un.map(im => {
+    const ps = models.map(w => predict(w, IDX[im.id])), m = ps.reduce((a, b) => a + b, 0) / ps.length;
+    const sd = Math.sqrt(ps.reduce((a, b) => a + (b - m) * (b - m), 0) / ps.length);
+    return { im, m, sd, pen: (recentR.includes(im.room) ? 0.08 : 0) + (recentS.includes(im.style) ? 0.06 : 0) };
+  });
+  const r = Math.random();
+  if (r < EXPLORE) {                                                                       // explore: the least-seen style
+    const cnt = {}; Object.keys(st.votes).forEach(id => { const s = IMGS[IDX[id]].style; cnt[s] = (cnt[s] || 0) + 1; });
+    const minC = Math.min(...sc.map(s => cnt[s.im.style] || 0));
+    return pick(sc.filter(s => (cnt[s.im.style] || 0) === minC)).im;
   }
-  const un = byStyle[sid].filter(im => !(im.id in st.votes));
-  const recent = st.order.slice(-3).map(id => IMGS[IDX[id]].room);
-  const fresh = un.filter(im => !recent.includes(im.room));
-  return pick(fresh.length ? fresh : un);
+  const best = (f) => sc.reduce((b, s) => f(s) > f(b) ? s : b);
+  return (r < 0.65 ? best(s => s.m + 0.5 * s.sd - s.pen) : best(s => s.sd - 0.5 * s.pen)).im;   // mostly likely-loved, sometimes most-uncertain
+}
+
+// ---------- scoring: per-style, per-person, combined; attribute insights ----------
+function imageScore(w, votes, id) { const v = votes[id]; if (v === 0) return 0; if (v === 1) return 0.85; if (v === 2) return 1; return predict(w, IDX[id]); }
+function personProfile(votes, why) {
+  const w = fit(samplesFor(votes, why)), scores = {};
+  SID.forEach(sid => { const a = byStyle[sid]; scores[sid] = a.reduce((t, im) => t + imageScore(w, votes, im.id), 0) / a.length; });
+  return { w, scores, n: Object.keys(votes).length };
+}
+function attrRows(w) { return ATTR.map((a, i) => ({ a, n: SUPPORT[i], v: w[nS + nR + i] })).filter(r => r.n >= 4); }
+function insights(pa, pb) {
+  const A = attrRows(pa.w), B = pb ? attrRows(pb.w) : null;
+  if (!B) return { loves: A.filter(r => r.v > 0.04).sort((p, q) => q.v - p.v).slice(0, 7), avoids: A.filter(r => r.v < -0.04).sort((p, q) => p.v - q.v).slice(0, 5) };
+  const rows = A.map((r, i) => ({ a: r.a, x: r.v, y: B[i].v }));
+  return {
+    both: rows.filter(r => r.x > 0.04 && r.y > 0.04).sort((p, q) => Math.min(q.x, q.y) - Math.min(p.x, p.y)).slice(0, 7),
+    avoid: rows.filter(r => r.x < -0.04 && r.y < -0.04).sort((p, q) => Math.max(p.x, p.y) - Math.max(q.x, q.y)).slice(0, 5),
+    aOnly: rows.filter(r => r.x > 0.06 && r.y < 0).sort((p, q) => (q.x - q.y) - (p.x - p.y)).slice(0, 4),
+    bOnly: rows.filter(r => r.y > 0.06 && r.x < 0).sort((p, q) => (q.y - q.x) - (p.y - p.x)).slice(0, 4),
+  };
 }
 const calibDone = () => calibration().every(id => id in st.votes);
 
-// ---------- sharing (no-database mode) ----------
+// ---------- sharing fallback (no database): swap a link ----------
 function enc() {
   const v = IMGS.map(im => im.id in st.votes ? String(st.votes[im.id]) : '-').join('');
   const pool = SID.map(s => st.pool.includes(s) ? '1' : '0').join('');
@@ -116,17 +164,15 @@ function dec(code) {
   const [ver, name, pool, v] = code.trim().split('.');
   if (ver !== 'v1' || !v || v.length !== IMGS.length || pool.length !== SID.length) throw new Error('bad code');
   const votes = {}; for (let i = 0; i < v.length; i++) if (v[i] !== '-') votes[IMGS[i].id] = +v[i];
-  return { name: String(name).replace(/[^\w ]/g, '').slice(0, 20) || 'Partner', pool: SID.filter((s, i) => pool[i] === '1'), votes };
+  return { name: String(name).replace(/[^\w ]/g, '').slice(0, 20) || 'Partner', pool: SID.filter((s, i) => pool[i] === '1'), votes, why: {}, done: true };
 }
 const base = () => location.origin + location.pathname;
 const myLink = () => base() + '#partner=' + encodeURIComponent(enc());
 const inviteLink = () => base() + '?s=' + st.sid;           // same session: the partner joins your swipes and your style pool
-const poolLink = () => st.sid ? inviteLink() : base() + '#pool=' + SID.map(s => st.pool.includes(s) ? '1' : '0').join('');
 function parseHash() {
   const h = location.hash || '';
   try {
     if (h.startsWith('#partner=')) { st.partner = dec(decodeURIComponent(h.slice(9))); if (st.me) st.screen = 'results'; }
-    else if (h.startsWith('#pool=')) { const bits = h.slice(6); if (bits.length === SID.length) st.pool = SID.filter((s, i) => bits[i] === '1'); if (st.me && Object.keys(st.votes).length === 0) st.screen = 'pool'; }
   } catch (e) { /* ignore bad links */ }
   if (h) history.replaceState(null, '', location.pathname + location.search);
   save();
@@ -145,6 +191,17 @@ function toast(msg) {
   t.textContent = msg; t.style.cssText = 'position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#000d;color:#fff;padding:10px 16px;border-radius:12px;z-index:20;font-size:14px';
   document.body.appendChild(t); setTimeout(() => t.remove(), 2200);
 }
+const SW = [['black and white', 'linear-gradient(90deg,#111 50%,#f5f2ea 50%)'], ['avocado', '#7d8a2e'], ['brick', '#a0432f'], ['hot pink', '#e8458b'], ['bright pink', '#ee5c9a'], ['aubergine', '#4a1f44'], ['burnt orange', '#c75b25'],
+  ['buttery', '#f1d37a'], ['charcoal', '#3a3a3d'], ['clay', '#b86b4b'], ['corrugated', '#8a8f93'], ['cream', '#f1e8d2'], ['crisp white', '#fbfaf6'], ['pure white', '#ffffff'], ['off-white', '#f4f0e6'], ['warm white', '#f6efe0'],
+  ['white', '#f7f5f0'], ['black', '#161616'], ['dark green', '#1f4a36'], ['deep green', '#16483a'], ['emerald', '#0f6b4c'], ['forest', '#254d32'], ['olive', '#707a35'], ['sage', '#9bab8b'], ['seafoam', '#a9d6c3'],
+  ['pale green', '#c9dcc4'], ['soft green', '#b7cdb0'], ['dark teak', '#4d2f1c'], ['teak', '#8a5a34'], ['walnut', '#5b3d28'], ['inky', '#3a2a22'], ['deep brown', '#4a3226'], ['mushroom', '#8d7b6c'], ['brown', '#7a5236'],
+  ['tan', '#c4a06f'], ['driftwood', '#a39b90'], ['weathered', '#9a9a95'], ['warm grey', '#a49d94'], ['light grey', '#c9c9c6'], ['pale grey', '#d8d8d4'], ['soft grey', '#bdbdb9'], ['raw concrete', '#8c8c88'], ['grey', '#8f8f8f'], ['greige', '#b3a99b'],
+  ['taupe', '#a39485'], ['stone', '#b8ae9f'], ['sand', '#d8c8a6'], ['oatmeal', '#d9ccb4'], ['natural', '#c9ac7c'], ['pale birch', '#e4d3b0'], ['pale oak', '#d9c29a'], ['pale timber', '#dcc59f'], ['polished timber', '#8d5b32'], ['timber', '#9a6b3f'],
+  ['natural wood', '#b88955'], ['burgundy', '#6e1f2e'], ['deep red', '#7d1d22'], ['rust', '#a8512b'], ['terracotta', '#b9593a'], ['coral', '#ee7a63'], ['mustard', '#c9962c'], ['ochre', '#c08a2a'], ['yellow', '#e6c43a'],
+  ['gold', '#c8a24a'], ['silver', '#c0c3c6'], ['nickel', '#a9adb0'], ['navy', '#1b2a49'], ['deep navy', '#172340'], ['deep blue', '#1d3f78'], ['royal blue', '#2a4fa3'], ['sky blue', '#8fbfe0'], ['pale blue', '#c3d9ea'],
+  ['soft blue', '#a9c4de'], ['dusty blue', '#8da7c0'], ['teal', '#1f7a7a'], ['lavender', '#b9a7d4'], ['blush', '#e9c4c0'], ['jewel', '#5a2d6e']];
+function swatch(name) { const n = name.toLowerCase(); for (const [k, c] of SW) if (n.includes(k)) return c; return '#9a8f84'; }
+const chip = c => `<span class="chip"><i class="sw" style="background:${swatch(c)}"></i>${c}</span>`;
 
 // ---------- rendering ----------
 const app = document.getElementById('app');
@@ -158,11 +215,11 @@ function render() {
 }
 
 // each person's swipes are kept separately on the phone, so one phone can switch between you without losing anything
-function stash() { if (st.me) { st.profiles = st.profiles || {}; st.profiles[st.me] = { votes: st.votes, order: st.order, log: st.log || [] }; } }
+function stash() { if (st.me) { st.profiles = st.profiles || {}; st.profiles[st.me] = { votes: st.votes, order: st.order, log: st.log || [], why: st.why || {}, done: !!st.done }; } }
 function switchTo(name) {
   if (name !== st.me) {
     stash(); const p = (st.profiles || {})[name];
-    st.me = name; st.votes = p ? p.votes : {}; st.order = p ? p.order : []; st.log = p ? p.log : [];
+    st.me = name; st.votes = p ? p.votes : {}; st.order = p ? p.order : []; st.log = p ? p.log : []; st.why = p ? (p.why || {}) : {}; st.done = p ? !!p.done : false;
     if (st.partner && st.partner.name === name) st.partner = null;
   }
 }
@@ -170,7 +227,7 @@ function rWelcome() {
   const w = el(`<div class="welcome"><h1>Our Place</h1>
     <p class="muted">Swipe through rooms in lots of design styles. We'll find the style you both love.</p>
     <h3>Who's swiping on this phone?</h3><div class="who">${NAMES.map(n => `<button data-n="${n}" style="${n === st.me ? 'border-color:var(--accent)' : ''}">${n}${n === st.me ? '<br><span class="small muted">current</span>' : ''}</button>`).join('')}</div>
-    <p class="small muted">Your swipes are saved on this phone as you go, separately for each person. Right = like, left = not for me, up = super like.</p>
+    <p class="small muted">Swipe on your own. You won't see each other's answers until you've both finished. Your swipes save as you go. Right = like, left = not for me, up = super like.</p>
     ${st.me ? '<button class="btn ghost" id="back">← Back to swiping</button>' : ''}</div>`);
   w.querySelectorAll('[data-n]').forEach(b => b.onclick = () => {
     switchTo(b.dataset.n);
@@ -182,12 +239,11 @@ function rWelcome() {
 }
 
 function rPool() {
-  const all = st.pool.length === SID.length;
   const p = el(`<div><h2>Which styles are in?</h2>
-    <p class="muted small">Tap to include or leave out. You can change this any time. Both of you should use the same pool (see the setup link below).</p>
+    <p class="muted small">Tap to include or leave out. You can change this any time.</p>
     <div style="margin:8px 0"><button class="btn small ghost" id="all">Select all</button><button class="btn small ghost" id="none">Clear</button></div>
     <div class="grid" id="g"></div>
-    <div class="panel small"><b>Invite your partner</b><br>Send them this private link. They'll join your session with the same styles, and your results update live as you both swipe.<br><button class="btn small ghost" id="cp">Copy invite link</button></div>
+    <div class="panel small"><b>Invite your partner</b><br>Send them this private link. They'll join your session with the same styles. You each swipe on your own, and the combined ranking appears once you've both tapped "I'm done".<br><button class="btn small ghost" id="cp">Copy invite link</button></div>
     <div class="sticky"><button class="btn" id="go">Start swiping (<span id="cnt"></span> styles)</button></div></div>`);
   const g = p.querySelector('#g');
   styles.slice().sort((a, b) => a.name.localeCompare(b.name)).forEach(s => {
@@ -198,7 +254,7 @@ function rPool() {
   const upd = () => { p.querySelector('#cnt').textContent = st.pool.length; p.querySelector('#go').disabled = st.pool.length < 3; };
   p.querySelector('#all').onclick = () => { st.pool = SID.slice(); save(); render(); };
   p.querySelector('#none').onclick = () => { st.pool = []; save(); render(); };
-  p.querySelector('#cp').onclick = () => copy(poolLink(), 'Setup link copied');
+  p.querySelector('#cp').onclick = () => copy(st.sid ? inviteLink() : base(), 'Invite link copied');
   p.querySelector('#go').onclick = () => go('swipe');
   upd(); app.appendChild(p);
 }
@@ -213,19 +269,15 @@ function warmList(srcs, conc) {
   for (let c = 0; c < (conc || 3); c++) run();
 }
 function warmAhead() {
-  const unseen = id => !(id in st.votes);
-  const calib = calibration().filter(unseen).slice(0, 8).map(id => IMGS[IDX[id]].src);
+  const calib = calibration().filter(id => !(id in st.votes)).slice(0, 8).map(id => IMGS[IDX[id]].src);
   calib.forEach(warm);
-  if (!calib.length) {                                           // adaptive phase: warm the unseen images of your best styles
-    const ranked = st.pool.map(sid => ({ sid, m: posterior(sid, st.votes).mean })).sort((a, b) => b.m - a.m).slice(0, 4);
-    ranked.forEach(r => byStyle[r.sid].filter(im => unseen(im.id)).forEach(im => warm(im.src)));
-  }
 }
 function warmBackground() {
   const c = navigator.connection || {};
   if (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || '')) return;   // don't burn mobile data on slow connections
   setTimeout(() => warmList(calibration().map(id => IMGS[IDX[id]].src).concat(IMGS.map(i => i.src)), 3), 2500);
 }
+
 function rSwipe() {
   const done = Object.keys(st.votes).length, calib = calibration().length;
   const ok = im => im && !(im.id in st.votes) && st.pool.includes(im.style);
@@ -235,7 +287,7 @@ function rSwipe() {
   const pct = Math.min(100, Math.round(done / GOAL * 100));
   const s = el(`<div style="display:flex;flex-direction:column;flex:1">
     <div class="top"><button class="icon" id="menu">☰</button>
-      <div class="prog"><div class="bar"><i style="width:${pct}%"></i></div><div class="small muted" style="margin-top:3px">${done} swiped${done < calib ? ' · warm-up ' + done + '/' + calib : done >= GOAL ? ' · results are solid' : ' · ' + (GOAL - done) + ' to go for solid results'}</div></div>
+      <div class="prog"><div class="bar"><i style="width:${pct}%"></i></div><div class="small muted" style="margin-top:3px">${done} swiped${done < calib ? ' · warm-up ' + done + '/' + calib : done >= GOAL ? ' · enough for solid results' : ' · ' + (GOAL - done) + ' to go for solid results'}</div></div>
       <button class="icon" id="res" ${done < calib ? 'disabled' : ''}>📊</button></div>
     <div class="stage" id="stage"></div>
     <div class="controls"><button class="round undo" id="undo" ${st.order.length ? '' : 'disabled'}>↶</button>
@@ -248,7 +300,7 @@ function rSwipe() {
   queue = nxt;
   warmAhead();
   if (nxt) { const c2 = el(`<div class="card next" style="background-image:url('${nxt.src}')"></div>`); stage.appendChild(c2); preload(nxt); }
-  const card = el(`<div class="card" style="background-image:url('${cur.src}')"><span class="badge like">LIKE</span><span class="badge nope">NOPE</span><span class="badge love">LOVE ★</span><div class="tag">${ROOMNAME[cur.room]}</div></div>`);
+  const card = el(`<div class="card" style="background-image:url('${cur.src}')"><span class="badge like">LIKE</span><span class="badge nope">NOPE</span><span class="badge love">SUPER ★</span><div class="tag">${ROOMNAME[cur.room]}</div></div>`);
   stage.appendChild(card);
   attach(card, cur);
   const fire = v => fly(card, cur, v);
@@ -295,15 +347,39 @@ function openSwap(card, im) {
   sheet.onclick = e => { if (e.target === sheet) close(); };
   sheet.querySelector('#sc').onclick = close;
   sheet.querySelectorAll('[data-id]').forEach(b => b.onclick = () => {
-    const old = b.dataset.id; st.votes[old] = 1;
+    const old = b.dataset.id; st.votes[old] = 1; delete st.why[old];
     (st.log = st.log || []).push({ i: old, v: 1, t: Date.now(), swap: true }); syncEvent({ img: old, v: 1, swap: true, t: Date.now() });
     save(); sheet = null; const m = document.querySelector('.modal'); if (m) m.remove();
     fly(card, im, 2);
   });
   app.appendChild(sheet);
 }
-function vote(im, v) { st.votes[im.id] = v; st.order.push(im.id); (st.log = st.log || []).push({ i: im.id, v, t: Date.now() }); syncEvent({ img: im.id, v, t: Date.now() }); save(); render(); }
-function undo() { const id = st.order.pop(); if (!id) return; delete st.votes[id]; (st.log = st.log || []).push({ i: id, v: 'undo', t: Date.now() }); syncEvent({ img: id, v: 'undo', t: Date.now() }); curImg = null; queue = IMGS[IDX[id]]; save(); render(); }
+// After a SUPER like (only): what drew you in? The chips are this image's own attributes, so the answers become clean labels.
+function openWhy(im) {
+  const facets = ['colours', 'materials', 'mood', 'form', 'light', 'pattern'];
+  const opts = (im.a || []).filter(a => facets.includes(AFACET[a]));
+  const chosen = new Set();
+  sheet = el(`<div class="modal"><div class="sheet"><h3 style="margin-top:0">★ What drew you in?</h3>
+    <p class="muted small">Tap anything that made you love it. This is how it learns your taste. Or skip.</p>
+    <div class="chips big">${opts.map(a => `<button class="chip pick" data-a="${a}">${ALABEL[a]}</button>`).join('')}<button class="chip pick" data-a="feel">the whole feel</button></div>
+    <button class="btn" id="ws">Save</button><button class="btn ghost" id="wk">Skip</button></div></div>`);
+  sheet.querySelectorAll('.pick').forEach(b => b.onclick = () => { const a = b.dataset.a; if (chosen.has(a)) { chosen.delete(a); b.classList.remove('on'); } else { chosen.add(a); b.classList.add('on'); } });
+  const finish = save_ => { if (save_ && chosen.size) { st.why[im.id] = Array.from(chosen); syncEvent({ img: im.id, why: Array.from(chosen), t: Date.now() }); } sheet = null; save(); render(); };
+  sheet.querySelector('#ws').onclick = () => finish(true);
+  sheet.querySelector('#wk').onclick = () => finish(false);
+  sheet.onclick = e => { if (e.target === sheet) finish(false); };
+}
+function vote(im, v) {
+  st.votes[im.id] = v; st.order.push(im.id); (st.log = st.log || []).push({ i: im.id, v, t: Date.now() }); syncEvent({ img: im.id, v, t: Date.now() });
+  if (v === 2) openWhy(im);      // only super likes get the follow-up question
+  save(); render();
+}
+function undo() {
+  const id = st.order.pop(); if (!id) return;
+  delete st.votes[id]; delete st.why[id];
+  (st.log = st.log || []).push({ i: id, v: 'undo', t: Date.now() }); syncEvent({ img: id, v: 'undo', t: Date.now() });
+  curImg = null; queue = IMGS[IDX[id]]; save(); render();
+}
 document.addEventListener('keydown', e => {
   if (st.screen !== 'swipe' || sheet || cardLock) return;
   const card = document.querySelector('.card:not(.next)'); if (!card) return;
@@ -314,74 +390,90 @@ document.addEventListener('keydown', e => {
 
 function openMenu() {
   sheet = el(`<div class="modal"><div class="sheet"><h3 style="margin-top:0">Menu · ${st.me}</h3>
-    <button class="btn ghost" id="m1">📊 See results</button><button class="btn ghost" id="m2">🎛 Change style pool</button>
-    <button class="btn ghost" id="m3">🔁 Send my swipes to partner</button><button class="btn ghost" id="m6">👤 Switch person (now ${st.me})</button><button class="btn ghost" id="m4">🗑 Reset my swipes</button>
+    <button class="btn ghost" id="m1">📊 My results so far</button><button class="btn ghost" id="m2">🎛 Change style pool</button>
+    <button class="btn ghost" id="m6">👤 Switch person (now ${st.me})</button><button class="btn ghost" id="m4">🗑 Reset my swipes</button>
     <button class="btn ghost" id="m5">Close</button></div></div>`);
   const close = () => { sheet = null; render(); };
   sheet.onclick = e => { if (e.target === sheet) close(); };
   sheet.querySelector('#m1').onclick = () => { sheet = null; go('results'); };
   sheet.querySelector('#m2').onclick = () => { sheet = null; go('pool'); };
-  sheet.querySelector('#m3').onclick = () => { shareMine(); };
-  sheet.querySelector('#m4').onclick = () => { if (confirm('Delete all of your swipes on this phone?')) { st.votes = {}; st.order = []; sheet = null; go('swipe'); } };
+  sheet.querySelector('#m4').onclick = () => { if (confirm('Delete all of your swipes on this phone?')) { st.votes = {}; st.order = []; st.why = {}; st.done = false; sheet = null; go('swipe'); } };
   sheet.querySelector('#m6').onclick = () => { sheet = null; go('welcome'); };
   sheet.querySelector('#m5').onclick = close;
   app.appendChild(sheet);
 }
 
 // ---------- results ----------
+const pct = x => Math.round(x * 100);
+const attrChips = (rows, cls) => rows.length ? `<div class="chips">${rows.map(r => `<span class="chip ${cls || ''}">${ALABEL[r.a]}</span>`).join('')}</div>` : '<p class="muted small">Not enough yet.</p>';
+function lightbox(src) {
+  const m = el(`<div class="modal" style="align-items:center"><img src="${src}" style="max-width:96vw;max-height:92vh;border-radius:14px" alt=""></div>`);
+  m.onclick = () => m.remove(); document.body.appendChild(m);
+}
 function rResults() {
-  const mine = st.votes, pt = st.partner, done = Object.keys(mine).length;
-  const rows = SID.map(sid => ({ sid, me: posterior(sid, mine), pt: pt ? posterior(sid, pt.votes) : null }));
-  rows.forEach(r => { r.co = r.pt && r.me.n && r.pt.n ? Math.sqrt(r.me.mean * r.pt.mean) : null; });
-  const ranked = (pt ? rows.filter(r => r.co !== null).sort((a, b) => b.co - a.co) : rows.filter(r => r.me.n).sort((a, b) => b.me.mean - a.me.mean));
-  const key = r => pt ? r.co : r.me.mean;
+  const pt = st.partner, done = Object.keys(st.votes).length;
+  const me = personProfile(st.votes, st.why);
+  const ptDone = pt && pt.done !== false;
+  const unlocked = !!(pt && st.done && ptDone);                       // blind until BOTH have tapped "I'm done"
+  const pp = pt && unlocked ? personProfile(pt.votes, pt.why) : null;
+  const names = { me: st.me, pt: pt ? pt.name : 'Partner' };
+  const view = !unlocked ? 'me' : (resTouched ? resView : 'both');    // 'both' | 'me' | 'pt'  (combined view only once both are done)
+  const sc = {};
+  SID.forEach(sid => { sc[sid] = view === 'both' ? Math.sqrt(me.scores[sid] * pp.scores[sid]) : view === 'pt' ? pp.scores[sid] : me.scores[sid]; });
+  const ranked = SID.slice().sort((a, b) => sc[b] - sc[a]);
   const top = ranked[0], second = ranked[1];
   let verdict = '';
-  if (top) {
-    if (!second) verdict = `${S[top.sid].name} is the one so far.`;
-    else if (key(top) - key(second) >= MARGIN) verdict = `Go all-in on ${S[top.sid].name}. It leads clearly, so one pure style beats a mix.`;
-    else if (compat(top.sid, second.sid)) verdict = `${S[top.sid].name}, with touches of ${S[second.sid].name}. They're close and sit well together.`;
-    else verdict = `You're split between ${S[top.sid].name} and ${S[second.sid].name}, and they don't blend well. Pick one, or we design both.`;
-  }
-  const both = pt ? IMGS.filter(im => (mine[im.id] || 0) >= 1 && (pt.votes[im.id] || 0) >= 1).sort((a, b) => (mine[b.id] + pt.votes[b.id]) - (mine[a.id] + pt.votes[a.id])) : IMGS.filter(im => (mine[im.id] || 0) >= 1).sort((a, b) => mine[b.id] - mine[a.id]);
-  const heroImg = top ? (both.find(im => im.style === top.sid) || byStyle[top.sid].find(im => (mine[im.id] || 0) >= 1) || byStyle[top.sid][0]) : null;
-  const dislikes = (pt ? ranked.slice().reverse() : ranked.slice().reverse()).slice(0, 3).map(r => S[r.sid].name);
-  const brief = top ? [
-    `DESIGN BRIEF (${st.me}${pt ? ' + ' + pt.name : ''})`,
-    `Lead style: ${S[top.sid].name}. ${S[top.sid].essence}`,
-    second && key(top) - key(second) < MARGIN && compat(top.sid, second.sid) ? `Blend in lightly: ${S[second.sid].name}.` : 'Stay within one style; do not mix in other styles.',
-    `Palette: ${S[top.sid].palette.join(', ')}`,
-    `Loved by ${pt ? 'both' : 'me'}: ${both.slice(0, 8).map(im => im.id).join(', ') || 'n/a'}`,
-    `Avoid: ${dislikes.join(', ')}`,
-    `Rooms to design: living room, bedroom, dining room, kitchen, bathroom`
-  ].join('\n') : '';
+  if (sc[top] - sc[second] >= MARGIN) verdict = `Go all-in on ${S[top].name}. It leads clearly, so one pure style beats a mix.`;
+  else if (compat(top, second)) verdict = `${S[top].name}, with touches of ${S[second].name}. They're close and sit well together.`;
+  else verdict = `It's close between ${S[top].name} and ${S[second].name}, and they don't blend well. Pick one, or design both.`;
+  const ins = view === 'both' ? insights(me, pp) : insights(view === 'pt' ? pp : me, null);
+  const heroImg = (byStyle[top].slice().sort((a, b) => ((st.votes[b.id] || 0) + (pt && unlocked ? (pt.votes[b.id] || 0) : 0)) - ((st.votes[a.id] || 0) + (pt && unlocked ? (pt.votes[a.id] || 0) : 0))))[0];
+  const canFinish = calibDone() && done >= MIN_DONE;
 
-  const maxShow = ranked.slice(0, 12);
-  const r = el(`<div><div class="top"><button class="icon" id="back">←</button><h2 style="margin:0;flex:1">${pt ? 'Your shared taste' : 'Your taste so far'}</h2></div>
-    <p class="muted small">${done} swiped by ${st.me}${pt ? ' · ' + Object.keys(pt.votes).length + ' by ' + pt.name : ' · waiting for your partner'}</p>
-    ${top ? `<div class="hero"><img src="${heroImg.src}" alt=""><div><h2 style="margin:0 0 4px">${S[top.sid].name}</h2><div class="muted small">${S[top.sid].essence}</div>
-      <div class="chips">${S[top.sid].palette.map(c => `<span class="chip">${c}</span>`).join('')}</div></div></div>
-      <div class="panel"><b>${verdict}</b></div>` : '<div class="panel">Swipe a few more first.</div>'}
-    ${!pt && sync() && st.sid ? `<div class="panel"><b>Waiting for your partner</b><p class="small muted">As soon as they start swiping, their results appear here automatically. Send them your invite link:</p><button class="btn small" id="inv">Copy invite link</button></div>` : ''}
-    ${!pt && !(sync() && st.sid) ? `<div class="panel"><b>Add your partner</b><p class="small muted">Ask them to tap ☰ → "Send my swipes", then open the link they send you, or paste their code here.</p>
-      <textarea id="code" placeholder="Paste partner link or code"></textarea><button class="btn small" id="add">Add partner</button></div>` : ''}
-    ${maxShow.length ? `<h3>Style scores</h3><div class="legend small"><span><b class="b-me"></b>${st.me}</span>${pt ? `<span><b class="b-pt"></b>${pt.name}</span><span><b class="b-co"></b>Both</span>` : ''}</div>
-      ${maxShow.map(x => `<div class="row"><div>${S[x.sid].name}</div><div class="bars"><i class="b-me" style="width:${Math.round(x.me.mean * 100)}%"></i>${pt ? `<i class="b-pt" style="width:${Math.round(x.pt.mean * 100)}%"></i><i class="b-co" style="width:${Math.round(x.co * 100)}%"></i>` : ''}</div></div>`).join('')}` : ''}
-    ${both.length ? `<h3>${pt ? 'Rooms you both liked' : 'Rooms you liked'}</h3><div class="thumbs">${both.slice(0, 16).map(im => `<img src="${im.src}" alt="">`).join('')}</div>` : ''}
-    ${brief ? `<h3>Design brief</h3><textarea id="brief" readonly>${brief}</textarea><button class="btn small ghost" id="cb">Copy brief</button>` : ''}
-    <div class="sticky"><button class="btn" id="more">Keep swiping</button><button class="btn ghost" id="send">Send my swipes to partner</button></div></div>`);
+  const tabs = unlocked ? `<div class="tabs"><button data-v="both" class="${view === 'both' ? 'on' : ''}">Both</button><button data-v="me" class="${view === 'me' ? 'on' : ''}">${names.me}</button><button data-v="pt" class="${view === 'pt' ? 'on' : ''}">${names.pt}</button></div>` : '';
+  const status = unlocked ? `<p class="muted small">Ranked by ${view === 'both' ? 'what you both like (the overlap)' : (view === 'me' ? names.me : names.pt) + "'s taste alone"} · ${done} swiped by ${names.me}${pt ? ' · ' + Object.keys(pt.votes).length + ' by ' + names.pt : ''}</p>`
+    : `<div class="panel"><b>${st.done ? (pt ? `Waiting for ${names.pt} to finish` : 'Waiting for your partner') : 'This is just you so far'}</b><p class="small muted">${st.done ? "You're done. The combined ranking appears as soon as your partner taps \"I'm done\" too." : (pt ? "To keep it blind, your partner's answers stay hidden until you've both finished." : 'Your partner joins with the invite link. Swipe on your own: the combined ranking appears once you have both tapped "I\'m done".')}</p>${sync() && st.sid ? '<button class="btn small" id="inv">Copy invite link</button>' : ''}</div>`;
+
+  const roomImgs = sid => ROOMS.map(r => byStyle[sid].find(im => im.room === r)).filter(Boolean);
+  const list = ranked.map((sid, i) => `<details ${i === 0 ? 'open' : ''}><summary><span class="rk">${i + 1}</span><img class="th" src="thumb/${sid}.jpg" alt=""><span class="nm">${S[sid].name}</span>
+      <span class="sc">${view === 'both' && pp ? `<small>${names.me[0]} ${pct(me.scores[sid])} · ${names.pt[0]} ${pct(pp.scores[sid])}</small> ` : ''}<b>${pct(sc[sid])}%</b></span></summary>
+      <div class="house"><p class="muted small">${S[sid].essence}</p><div class="chips">${S[sid].palette.map(chip).join('')}</div>
+      <h3>The whole house in ${S[sid].name}</h3><div class="strip">${roomImgs(sid).map(im => `<figure><img data-big="${im.src}" src="${im.src}" alt=""><figcaption>${ROOMNAME[im.room]}</figcaption></figure>`).join('')}</div></div></details>`).join('');
+
+  const insHtml = view === 'both' ? `<h3>What you both love</h3>${attrChips(ins.both, 'good')}<h3>What you both avoid</h3>${attrChips(ins.avoid, 'bad')}
+      ${ins.aOnly.length || ins.bOnly.length ? `<h3>Where you differ</h3><p class="small muted">${names.me} likes, ${names.pt} doesn't:</p>${attrChips(ins.aOnly)}<p class="small muted">${names.pt} likes, ${names.me} doesn't:</p>${attrChips(ins.bOnly)}` : ''}`
+    : `<h3>${view === 'pt' ? names.pt : names.me} loves</h3>${attrChips(ins.loves, 'good')}<h3>…and avoids</h3>${attrChips(ins.avoids, 'bad')}`;
+
+  const rank3 = ranked.slice(0, 3).map((s, i) => `${i + 1}. ${S[s].name} (${pct(sc[s])}%)`).join('; ');
+  const brief = [
+    `DESIGN BRIEF (${names.me}${unlocked ? ' + ' + names.pt : ''})`,
+    `Style ranking: ${rank3}`,
+    `Lead style: ${S[top].name}. ${S[top].essence}`,
+    compat(top, second) && sc[top] - sc[second] < MARGIN ? `Blend in lightly: ${S[second].name}.` : 'Stay within one style; do not mix in other styles.',
+    `Palette: ${S[top].palette.join(', ')}`,
+    view === 'both' ? `Both love: ${ins.both.map(r => ALABEL[r.a]).join(', ') || 'n/a'}` : `Loves: ${(ins.loves || []).map(r => ALABEL[r.a]).join(', ')}`,
+    view === 'both' ? `Both avoid: ${ins.avoid.map(r => ALABEL[r.a]).join(', ') || 'n/a'}` : `Avoids: ${(ins.avoids || []).map(r => ALABEL[r.a]).join(', ')}`,
+    `Design the whole house for each of the top 3 styles: living room, bedroom, dining room, kitchen, bathroom.`
+  ].join('\n');
+
+  const r = el(`<div><div class="top"><button class="icon" id="back">←</button><h2 style="margin:0;flex:1">${unlocked ? 'Your shared taste' : 'Your taste so far'}</h2></div>
+    ${tabs}${status}
+    <div class="hero"><img src="${heroImg.src}" alt=""><div><div class="muted small">#1 ${view === 'both' ? 'for you both' : 'pick'} · ${pct(sc[top])}%</div><h2 style="margin:2px 0 4px">${S[top].name}</h2><div class="muted small">${S[top].essence}</div></div></div>
+    <div class="panel"><b>${verdict}</b></div>
+    ${insHtml}
+    <h3>All styles, ranked</h3><p class="muted small">Tap a style to see the whole house in it.</p>
+    <div class="ranklist">${list}</div>
+    <h3>Design brief</h3><textarea id="brief" readonly>${brief}</textarea><button class="btn small ghost" id="cb">Copy brief</button>
+    <div class="sticky"><button class="btn" id="more">Keep swiping</button>
+      ${st.done ? '' : `<button class="btn ghost" id="fin" ${canFinish ? '' : 'disabled'}>${canFinish ? "I'm done swiping" : 'Swipe ' + Math.max(0, MIN_DONE - done) + ' more to finish'}</button>`}</div></div>`);
   app.appendChild(r);
   r.querySelector('#back').onclick = () => go('swipe');
   r.querySelector('#more').onclick = () => go('swipe');
-  r.querySelector('#send').onclick = shareMine;
-  const cb = r.querySelector('#cb'); if (cb) cb.onclick = () => copy(brief, 'Brief copied');
+  r.querySelector('#cb').onclick = () => copy(brief, 'Brief copied');
+  const fin = r.querySelector('#fin'); if (fin) fin.onclick = () => { st.done = true; save(); render(); toast("Marked done. Waiting for your partner."); };
   const inv = r.querySelector('#inv'); if (inv) inv.onclick = () => copy(inviteLink(), 'Invite link copied');
-  const add = r.querySelector('#add');
-  if (add) add.onclick = () => {
-    const raw = r.querySelector('#code').value.trim();
-    const m = raw.match(/partner=([^&\s]+)/); const code = m ? decodeURIComponent(m[1]) : raw;
-    try { st.partner = dec(code); save(); render(); } catch (e) { toast('That code did not work'); }
-  };
+  r.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { resView = b.dataset.v; resTouched = true; render(); });
+  r.querySelectorAll('[data-big]').forEach(i => i.onclick = () => lightbox(i.dataset.big));
 }
 
 (function () { const p = new URLSearchParams(location.search).get('s'); if (p && p.length >= 12 && p.length <= 40) st.sid = p; })();   // invite link: join that session
@@ -390,4 +482,5 @@ render();
 startSync();
 warmAhead(); warmBackground();
 window.addEventListener('hashchange', () => { parseHash(); render(); });
+window.__ourplace = { get st() { return st; }, personProfile, insights, nextImage, IMGS, SID, S, calibration };   // handy for testing
 })();

@@ -1,0 +1,100 @@
+{
+ "colours": {
+  "label": "Colours",
+  "values": {
+   "white-cream": "white & cream",
+   "beige-sand": "beige & sand",
+   "warm-timber": "warm timber brown",
+   "black": "black",
+   "grey": "grey",
+   "deep-green": "deep green",
+   "sage-olive": "sage & olive green",
+   "navy": "navy",
+   "blue-teal": "blue & teal",
+   "terracotta-rust": "terracotta & rust",
+   "mustard-yellow": "mustard & yellow",
+   "burgundy-red": "burgundy & red",
+   "pink-blush": "pink & blush",
+   "purple-plum": "plum & purple",
+   "multicolour-bold": "bold multicolour"
+  }
+ },
+ "materials": {
+  "label": "Materials",
+  "values": {
+   "timber": "timber",
+   "marble-stone": "marble & stone",
+   "brass-gold": "brass & gold",
+   "black-metal": "black metal",
+   "glass-mirror": "glass & mirror",
+   "velvet": "velvet",
+   "linen-boucle": "linen & boucl\u00e9",
+   "leather": "leather",
+   "rattan-cane": "rattan & cane",
+   "concrete": "concrete",
+   "ceramic-tile": "tile",
+   "patterned-wallpaper": "patterned wallpaper",
+   "plaster-limewash": "plaster & limewash",
+   "plants": "plants",
+   "terrazzo": "terrazzo"
+  }
+ },
+ "mood": {
+  "label": "Mood",
+  "values": {
+   "calm-serene": "calm & serene",
+   "cosy-warm": "cosy & warm",
+   "dramatic-moody": "dramatic & moody",
+   "bright-airy": "bright & airy",
+   "luxurious-glam": "luxurious & glamorous",
+   "playful-colourful": "playful & colourful",
+   "rustic-earthy": "rustic & earthy",
+   "minimal-pure": "minimal & pure",
+   "eclectic-collected": "eclectic & collected",
+   "elegant-classic": "elegant & classic",
+   "relaxed-casual": "relaxed & casual"
+  }
+ },
+ "form": {
+  "label": "Shapes",
+  "values": {
+   "curved-organic": "curved & organic shapes",
+   "angular-geometric": "angular & geometric",
+   "straight-clean": "straight clean lines",
+   "ornate-detailed": "ornate & detailed",
+   "chunky-rustic": "chunky & rustic"
+  }
+ },
+ "light": {
+  "label": "Light",
+  "values": {
+   "bright-natural": "bright natural light",
+   "warm-low": "warm, low light",
+   "dark-moody": "dark & moody"
+  }
+ },
+ "density": {
+  "label": "Fullness",
+  "values": {
+   "sparse": "sparse & uncluttered",
+   "balanced": "balanced",
+   "layered-full": "layered & full"
+  }
+ },
+ "pattern": {
+  "label": "Pattern",
+  "values": {
+   "plain": "plain",
+   "textured": "textured",
+   "bold-pattern": "bold pattern"
+  }
+ },
+ "tone": {
+  "label": "Tone",
+  "values": {
+   "warm": "warm tones",
+   "cool": "cool tones",
+   "neutral": "neutral tones"
+  }
+ }
+}

@@ -12,7 +12,7 @@ if (window.FIREBASE_CONFIG) {
     const player = (sid, name) => doc(db, 'sessions', sid, 'players', name);
     window.SYNC = {
       ready: true,
-      pushPlayer: (sid, name, votes, pool) => setDoc(player(sid, name), { votes, pool, updatedAt: Date.now() }),
+      pushPlayer: (sid, name, votes, pool, why, done) => setDoc(player(sid, name), { votes, pool, why: why || {}, done: !!done, updatedAt: Date.now() }),
       pushPool: (sid, pool) => setDoc(doc(db, 'sessions', sid), { pool, updatedAt: Date.now() }, { merge: true }),
       pushSwipe: (sid, name, ev) => addDoc(collection(db, 'sessions', sid, 'swipes'), Object.assign({ who: name }, ev)),
       getPlayer: async (sid, name) => { const s = await getDoc(player(sid, name)); return s.exists() ? s.data() : null; },
