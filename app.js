@@ -161,7 +161,29 @@ function rPool() {
   upd(); app.appendChild(p);
 }
 
-function preload(im) { if (im) { const i = new Image(); i.src = im.src; } }
+// ---- image preloading: keep references so the browser keeps them decoded; warm the next cards well ahead of the swipe ----
+const PRE = new Map();
+function warm(src) { if (!src || PRE.has(src)) return; const i = new Image(); i.decoding = 'async'; i.src = src; PRE.set(src, i); }
+function preload(im) { if (im) warm(im.src); }
+function warmList(srcs, conc) {
+  let k = 0;
+  const run = () => { while (k < srcs.length && PRE.has(srcs[k])) k++; if (k >= srcs.length) return; const s = srcs[k++]; const i = new Image(); i.decoding = 'async'; i.onload = i.onerror = run; i.src = s; PRE.set(s, i); };
+  for (let c = 0; c < (conc || 3); c++) run();
+}
+function warmAhead() {
+  const unseen = id => !(id in st.votes);
+  const calib = calibration().filter(unseen).slice(0, 8).map(id => IMGS[IDX[id]].src);
+  calib.forEach(warm);
+  if (!calib.length) {                                           // adaptive phase: warm the unseen images of your best styles
+    const ranked = st.pool.map(sid => ({ sid, m: posterior(sid, st.votes).mean })).sort((a, b) => b.m - a.m).slice(0, 4);
+    ranked.forEach(r => byStyle[r.sid].filter(im => unseen(im.id)).forEach(im => warm(im.src)));
+  }
+}
+function warmBackground() {
+  const c = navigator.connection || {};
+  if (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || '')) return;   // don't burn mobile data on slow connections
+  setTimeout(() => warmList(calibration().map(id => IMGS[IDX[id]].src).concat(IMGS.map(i => i.src)), 3), 2500);
+}
 function rSwipe() {
   const done = Object.keys(st.votes).length, calib = calibration().length;
   const ok = im => im && !(im.id in st.votes) && st.pool.includes(im.style);
@@ -175,13 +197,14 @@ function rSwipe() {
       <button class="icon" id="res" ${done < calib ? 'disabled' : ''}>📊</button></div>
     <div class="stage" id="stage"></div>
     <div class="controls"><button class="round undo" id="undo" ${st.order.length ? '' : 'disabled'}>↶</button>
-      <button class="round nope" id="nope">✕</button><button class="round love" id="love" ${lovesLeft() ? '' : 'disabled'}>★<span class="cnt">${lovesLeft()}</span></button><button class="round like" id="like">♥</button></div>
+      <button class="round nope" id="nope">✕</button><button class="round love" id="love">★<span class="cnt">${lovesLeft()}</span></button><button class="round like" id="like">♥</button></div>
     <div class="hint">swipe right = like · left = no · up = super like (${lovesLeft()} of ${SUPERLIKES} left)</div></div>`);
   app.appendChild(s);
   const stage = s.querySelector('#stage');
   const peekNext = () => { const keep = st.votes[cur.id]; st.votes[cur.id] = 1; const n = nextImage(); if (keep === undefined) delete st.votes[cur.id]; return n; };
   const nxt = peekNext();
   queue = nxt;
+  warmAhead();
   if (nxt) { const c2 = el(`<div class="card next" style="background-image:url('${nxt.src}')"></div>`); stage.appendChild(c2); preload(nxt); }
   const card = el(`<div class="card" style="background-image:url('${cur.src}')"><span class="badge like">LIKE</span><span class="badge nope">NOPE</span><span class="badge love">LOVE ★</span><div class="tag">${ROOMNAME[cur.room]}</div></div>`);
   stage.appendChild(card);
@@ -211,12 +234,31 @@ function attach(card, im) {
 }
 function fly(card, im, v) {
   if (cardLock) return;
-  if (v === 2 && !lovesLeft()) { toast('No super likes left. Undo one to get it back.'); card.style.transition = 'transform .25s'; card.style.transform = ''; card.querySelectorAll('.badge').forEach(b => b.style.opacity = 0); return; }
+  if (v === 2 && !lovesLeft()) { openSwap(card, im); return; }
   cardLock = true;
   card.style.transition = 'transform .28s ease-out, opacity .28s';
   card.style.transform = v === 1 ? 'translate(130vw,0) rotate(24deg)' : v === 0 ? 'translate(-130vw,0) rotate(-24deg)' : 'translate(0,-110vh)';
   card.style.opacity = '0.2';
   setTimeout(() => { cardLock = false; vote(im, v); }, 230);
+}
+// All super likes used: show them, tap one to swap it out for this image (it becomes a normal like), or cancel.
+function openSwap(card, im) {
+  const mine = IMGS.filter(x => st.votes[x.id] === 2);
+  const reset = () => { card.style.transition = 'transform .25s'; card.style.transform = ''; card.querySelectorAll('.badge').forEach(b => b.style.opacity = 0); };
+  sheet = el(`<div class="modal"><div class="sheet"><h3 style="margin-top:0">You've used all ${SUPERLIKES} super likes</h3>
+    <p class="muted small">Tap one to swap it out. It stays as a normal like, and this image gets the super like instead. Or cancel.</p>
+    <div class="swap">${mine.map(x => `<button data-id="${x.id}"><img src="${x.src}" alt=""><span>${ROOMNAME[x.room]}<br><b>Replace</b></span></button>`).join('')}</div>
+    <button class="btn ghost" id="sc">Cancel</button></div></div>`);
+  const close = () => { sheet = null; const m = document.querySelector('.modal'); if (m) m.remove(); reset(); };
+  sheet.onclick = e => { if (e.target === sheet) close(); };
+  sheet.querySelector('#sc').onclick = close;
+  sheet.querySelectorAll('[data-id]').forEach(b => b.onclick = () => {
+    const old = b.dataset.id; st.votes[old] = 1;
+    (st.log = st.log || []).push({ i: old, v: 1, t: Date.now(), swap: true });
+    save(); sheet = null; const m = document.querySelector('.modal'); if (m) m.remove();
+    fly(card, im, 2);
+  });
+  app.appendChild(sheet);
 }
 function vote(im, v) { st.votes[im.id] = v; st.order.push(im.id); (st.log = st.log || []).push({ i: im.id, v, t: Date.now() }); save(); render(); }
 function undo() { const id = st.order.pop(); if (!id) return; delete st.votes[id]; (st.log = st.log || []).push({ i: id, v: 'undo', t: Date.now() }); curImg = null; queue = IMGS[IDX[id]]; save(); render(); }
@@ -299,5 +341,6 @@ function rResults() {
 
 parseHash();
 render();
+warmAhead(); warmBackground();
 window.addEventListener('hashchange', () => { parseHash(); render(); });
 })();

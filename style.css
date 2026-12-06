@@ -27,6 +27,9 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .controls{display:flex;justify-content:center;gap:16px;padding:6px 0 14px}
 .round{width:62px;height:62px;border-radius:50%;background:var(--panel);font-size:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px #0006}
 .round{position:relative}.round[disabled]{opacity:.35}.round .cnt{position:absolute;top:-4px;right:-4px;background:var(--love);color:#06213a;font-size:12px;font-weight:800;width:20px;height:20px;border-radius:50%;line-height:20px;text-align:center}
+.swap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 6px}
+.swap button{background:var(--panel2);border-radius:14px;overflow:hidden;padding:0;text-align:center;font-size:12px;border:2px solid transparent}
+.swap button:active{border-color:var(--love)}.swap img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}.swap span{display:block;padding:6px 4px 8px;color:var(--muted)}.swap b{color:var(--love)}
 .round.nope{color:var(--nope)}.round.like{color:var(--like)}.round.love{color:var(--love)}.round.undo{width:48px;height:48px;font-size:20px;align-self:center;color:var(--muted)}
 .hint{text-align:center;color:var(--muted);font-size:13px;padding-bottom:6px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
