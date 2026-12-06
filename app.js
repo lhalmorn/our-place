@@ -410,6 +410,22 @@ function lightbox(src) {
   const m = el(`<div class="modal" style="align-items:center"><img src="${src}" style="max-width:96vw;max-height:92vh;border-radius:14px" alt=""></div>`);
   m.onclick = () => m.remove(); document.body.appendChild(m);
 }
+// ---------- our own flat, restyled: variants (classic / light / bold) x 6 rooms ----------
+const FLAT = (DATA && DATA.flat) || {};
+const FROOM = { lounge: 'Lounge', kitchen: 'Kitchen & dining', bed1: 'Main bedroom', sunroom: 'Sunroom / study', bed2: 'Second bedroom', bathroom: 'Bathroom' };
+const FVNAME = { classic: 'Classic', light: 'Light', bold: 'Bold' };
+const flatVar = {};   // remembered variant per style while the page is open
+function flatStrip(sid, v) {
+  const rooms = (FLAT[sid] && FLAT[sid][v]) || [];
+  return rooms.map(r => `<figure><img data-big="flat/${sid}/${r}__${v}.jpg" src="flat/${sid}/${r}__${v}.jpg" loading="lazy" alt=""><figcaption>${FROOM[r]}</figcaption></figure>`).join('');
+}
+function flatBlock(sid) {
+  const f = FLAT[sid];
+  if (!f) return '<p class="muted small">No images of our flat in this style yet. We can make them if it ranks high.</p>';
+  const vs = ['classic', 'light', 'bold'].filter(v => f[v]);
+  const cur = flatVar[sid] && f[flatVar[sid]] ? flatVar[sid] : vs[0];
+  return `<div class="tabs vt">${vs.map(v => `<button data-fv="${sid}|${v}" class="${v === cur ? 'on' : ''}">${FVNAME[v]}</button>`).join('')}</div><div class="strip flat">${flatStrip(sid, cur)}</div>`;
+}
 function rResults() {
   const pt = st.partner, done = Object.keys(st.votes).length;
   const me = personProfile(st.votes, st.why);
@@ -434,11 +450,13 @@ function rResults() {
   const status = unlocked ? `<p class="muted small">Ranked by ${view === 'both' ? 'what you both like (the overlap)' : (view === 'me' ? names.me : names.pt) + "'s taste alone"} · ${done} swiped by ${names.me}${pt ? ' · ' + Object.keys(pt.votes).length + ' by ' + names.pt : ''}</p>`
     : `<div class="panel"><b>${st.done ? (pt ? `Waiting for ${names.pt} to finish` : 'Waiting for your partner') : 'This is just you so far'}</b><p class="small muted">${st.done ? "You're done. The combined ranking appears as soon as your partner taps \"I'm done\" too." : (pt ? "To keep it blind, your partner's answers stay hidden until you've both finished." : 'Your partner joins with the invite link. Swipe on your own: the combined ranking appears once you have both tapped "I\'m done".')}</p>${sync() && st.sid ? '<button class="btn small" id="inv">Copy invite link</button>' : ''}</div>`;
 
-  const roomImgs = sid => ROOMS.map(r => byStyle[sid].find(im => im.room === r)).filter(Boolean);
-  const list = ranked.map((sid, i) => `<details ${i === 0 ? 'open' : ''}><summary><span class="rk">${i + 1}</span><img class="th" src="thumb/${sid}.jpg" alt=""><span class="nm">${S[sid].name}</span>
+  // Only OUR flat is shown (restyled photos of the actual rooms). Styles without flat images yet get a note instead.
+  const hasFlat = sid => !!FLAT[sid];
+  const thumbOf = sid => hasFlat(sid) ? `flat/${sid}/thumb.jpg` : `thumb/${sid}.jpg`;
+  const list = ranked.map((sid, i) => `<details ${i === 0 ? 'open' : ''}><summary><span class="rk">${i + 1}</span><img class="th" src="${thumbOf(sid)}" loading="lazy" alt=""><span class="nm">${S[sid].name}</span>
       <span class="sc">${view === 'both' && pp ? `<small>${names.me[0]} ${pct(me.scores[sid])} · ${names.pt[0]} ${pct(pp.scores[sid])}</small> ` : ''}<b>${pct(sc[sid])}%</b></span></summary>
-      <div class="house"><p class="muted small">${S[sid].essence}</p><div class="chips">${S[sid].palette.map(chip).join('')}</div>
-      <h3>The whole house in ${S[sid].name}</h3><div class="strip">${roomImgs(sid).map(im => `<figure><img data-big="${im.src}" src="${im.src}" alt=""><figcaption>${ROOMNAME[im.room]}</figcaption></figure>`).join('')}</div></div></details>`).join('');
+      <div class="house" data-sid="${sid}"><p class="muted small">${S[sid].essence}</p><div class="chips">${S[sid].palette.map(chip).join('')}</div>
+      <h3>Our flat in ${S[sid].name}</h3>${flatBlock(sid)}</div></details>`).join('');
 
   const insHtml = view === 'both' ? `<h3>What you both love</h3>${attrChips(ins.both, 'good')}<h3>What you both avoid</h3>${attrChips(ins.avoid, 'bad')}
       ${ins.aOnly.length || ins.bOnly.length ? `<h3>Where you differ</h3><p class="small muted">${names.me} likes, ${names.pt} doesn't:</p>${attrChips(ins.aOnly)}<p class="small muted">${names.pt} likes, ${names.me} doesn't:</p>${attrChips(ins.bOnly)}` : ''}`
@@ -453,15 +471,15 @@ function rResults() {
     `Palette: ${S[top].palette.join(', ')}`,
     view === 'both' ? `Both love: ${ins.both.map(r => ALABEL[r.a]).join(', ') || 'n/a'}` : `Loves: ${(ins.loves || []).map(r => ALABEL[r.a]).join(', ')}`,
     view === 'both' ? `Both avoid: ${ins.avoid.map(r => ALABEL[r.a]).join(', ') || 'n/a'}` : `Avoids: ${(ins.avoids || []).map(r => ALABEL[r.a]).join(', ')}`,
-    `Design the whole house for each of the top 3 styles: living room, bedroom, dining room, kitchen, bathroom.`
+    `Design the whole flat for each of the top 3 styles: lounge, kitchen and dining, main bedroom, sunroom/study, second bedroom, bathroom. Keep the architecture as is: windows, doors, ceiling rose and cornice, fireplace, original timber floors and the terrazzo bathroom floor.`
   ].join('\n');
 
   const r = el(`<div><div class="top"><button class="icon" id="back">←</button><h2 style="margin:0;flex:1">${unlocked ? 'Your shared taste' : 'Your taste so far'}</h2></div>
     ${tabs}${status}
-    <div class="hero"><img src="${heroImg.src}" alt=""><div><div class="muted small">#1 ${view === 'both' ? 'for you both' : 'pick'} · ${pct(sc[top])}%</div><h2 style="margin:2px 0 4px">${S[top].name}</h2><div class="muted small">${S[top].essence}</div></div></div>
+    <div class="hero"><img src="${FLAT[top] ? `flat/${top}/lounge__${FLAT[top].classic ? 'classic' : Object.keys(FLAT[top])[0]}.jpg` : heroImg.src}" alt=""><div><div class="muted small">#1 ${view === 'both' ? 'for you both' : 'pick'} · ${pct(sc[top])}%</div><h2 style="margin:2px 0 4px">${S[top].name}</h2><div class="muted small">${S[top].essence}</div></div></div>
     <div class="panel"><b>${verdict}</b></div>
     ${insHtml}
-    <h3>All styles, ranked</h3><p class="muted small">Tap a style to see the whole house in it.</p>
+    <h3>All styles, ranked</h3><p class="muted small">Tap a style to see our own flat in it, in classic, light and bold versions.</p>
     <div class="ranklist">${list}</div>
     <h3>Design brief</h3><textarea id="brief" readonly>${brief}</textarea><button class="btn small ghost" id="cb">Copy brief</button>
     <div class="sticky"><button class="btn" id="more">Keep swiping</button>
@@ -473,7 +491,14 @@ function rResults() {
   const fin = r.querySelector('#fin'); if (fin) fin.onclick = () => { st.done = true; save(); render(); toast("Marked done. Waiting for your partner."); };
   const inv = r.querySelector('#inv'); if (inv) inv.onclick = () => copy(inviteLink(), 'Invite link copied');
   r.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { resView = b.dataset.v; resTouched = true; render(); });
-  r.querySelectorAll('[data-big]').forEach(i => i.onclick = () => lightbox(i.dataset.big));
+  const wire = root => root.querySelectorAll('[data-big]').forEach(i => i.onclick = () => lightbox(i.dataset.big));
+  wire(r);
+  r.querySelectorAll('[data-fv]').forEach(b => b.onclick = () => {          // switch classic / light / bold inside one style
+    const [sid, v] = b.dataset.fv.split('|'); flatVar[sid] = v;
+    const box = b.closest('.house');
+    box.querySelectorAll('[data-fv]').forEach(x => x.classList.toggle('on', x === b));
+    const strip = box.querySelector('.strip'); strip.innerHTML = flatStrip(sid, v); strip.scrollLeft = 0; wire(strip);
+  });
 }
 
 (function () { const p = new URLSearchParams(location.search).get('s'); if (p && p.length >= 12 && p.length <= 40) st.sid = p; })();   // invite link: join that session
