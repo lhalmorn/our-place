@@ -60,11 +60,13 @@ function sync() { return window.SYNC && window.SYNC.ready ? window.SYNC : null; 
 function localSave() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
 let pushT = null;
 function schedulePush() { clearTimeout(pushT); pushT = setTimeout(syncPlayer, 500); }
+const pulled = {};   // 'sid|name[|r2]' -> true once this phone has MERGED that person's saved copy. Nothing is pushed before that, so a phone with fewer answers can never overwrite more.
 function syncPlayer() {
   const s = sync(); if (!s || !st.sid || !st.me) return;
-  s.pushPlayer(st.sid, st.me, st.votes, st.pool, st.why, st.done).catch(() => {});
+  const k = st.sid + '|' + st.me;
+  if (pulled[k]) s.pushPlayer(st.sid, st.me, st.votes, st.pool, st.why, st.done).catch(() => {});
   if (st.screen === 'pool') s.pushPool(st.sid, st.pool).catch(() => {});
-  if (s.pushRound2 && (Object.keys(st.r2 || {}).length || st.r2done)) s.pushRound2(st.sid, st.me, st.r2, st.r2styles || [], st.r2done).catch(() => {});
+  if (pulled[k + '|r2'] && s.pushRound2 && (Object.keys(st.r2 || {}).length || st.r2done)) s.pushRound2(st.sid, st.me, st.r2, st.r2styles || [], st.r2done).catch(() => {});
 }
 function syncEvent(ev) { const s = sync(); if (s && st.sid && st.me) s.pushSwipe(st.sid, st.me, ev).catch(() => {}); }
 const randomSid = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), b => (b % 36).toString(36)).join('') + Date.now().toString(36).slice(-4);
@@ -72,13 +74,28 @@ let unsubs = [];
 function startSync() {
   const s = sync(); if (!s || !st.sid || !st.me) return;
   unsubs.forEach(u => { try { u(); } catch (e) {} }); unsubs = [];
-  s.getPlayer(st.sid, st.me).then(d => {                       // new phone, same person: get your swipes back
-    if (d && d.votes && Object.keys(d.votes).length > Object.keys(st.votes).length) {
-      st.votes = d.votes; st.order = Object.keys(d.votes); st.why = d.why || {}; st.done = !!d.done; curImg = null; queue = null; localSave(); render();
-    } else syncPlayer();
+  const key = st.sid + '|' + st.me;
+  s.getPlayer(st.sid, st.me).then(d => {                       // same person on a new/other phone: MERGE the saved copy in (never replace, never shrink)
+    let ch = false;
+    if (d && d.votes) {
+      Object.keys(d.votes).forEach(id => { if (IDX[id] !== undefined && !(id in st.votes)) { st.votes[id] = d.votes[id]; st.order.push(id); ch = true; } });
+      Object.keys(d.why || {}).forEach(id => { if (!(id in st.why) && id in st.votes) { st.why[id] = d.why[id]; ch = true; } });
+      if (d.done && !st.done) { st.done = true; ch = true; }
+    }
+    pulled[key] = true;
+    if (ch) { curImg = null; queue = null; localSave(); render(); }
+    syncPlayer();
   }).catch(() => {});
   if (s.getRound2) s.getRound2(st.sid, st.me).then(d => {
-    if (d && d.picks && Object.keys(d.picks).length > Object.keys(st.r2 || {}).length) { st.r2 = d.picks; st.r2order = Object.keys(d.picks); st.r2styles = d.styles || []; st.r2done = !!d.done; localSave(); render(); }
+    let ch = false;
+    if (d && d.picks) {
+      Object.keys(d.picks).forEach(k => { if (!(k in st.r2)) { st.r2[k] = d.picks[k]; st.r2order.push(k); ch = true; } });
+      if ((!st.r2styles || !st.r2styles.length) && d.styles && d.styles.length) { st.r2styles = d.styles; ch = true; }
+      if (d.done && !st.r2done) { st.r2done = true; ch = true; }
+    }
+    pulled[key + '|r2'] = true;
+    if (ch) { localSave(); render(); }
+    syncPlayer();
   }).catch(() => {});
   unsubs.push(s.watchSession(st.sid, d => { if (d && d.pool && !Object.keys(st.votes).length) { st.pool = d.pool.filter(x => S[x]); localSave(); } }));
   if (s.watchRound2) NAMES.filter(n => n !== st.me).forEach(n => unsubs.push(s.watchRound2(st.sid, n, d => {
