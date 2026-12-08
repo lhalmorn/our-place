@@ -245,7 +245,7 @@ function go(screen) { st.screen = screen; queue = null; curImg = null; save(); r
 function render() {
   app.innerHTML = '';
   if (st.screen === 'pool') st.screen = 'swipe';      // the style picker is gone: everything we have is in
-  const fn = { welcome: rWelcome, swipe: rSwipe, results: rResults, r2: rR2, r2res: rR2Res }[st.screen] || rWelcome;
+  const fn = { welcome: rWelcome, swipe: rSwipe, results: rResults, r2pick: rR2Pick, r2: rR2, r2res: rR2Res }[st.screen] || rWelcome;
   fn();
   if (sheet) app.appendChild(sheet);
 }
@@ -265,13 +265,14 @@ function rWelcome() {
     <p class="muted">Swipe through our own flat, restyled in lots of design styles. We'll find the style you both love.</p>
     <h3>Who's swiping on this phone?</h3><div class="who">${NAMES.map(n => `<button data-n="${n}" style="${n === st.me ? 'border-color:var(--accent)' : ''}">${n}${n === st.me ? '<br><span class="small muted">current</span>' : ''}</button>`).join('')}</div>
     <p class="small muted">Swipe on your own. You won't see each other's answers until you've both finished. Your swipes save as you go. Right = like, left = not for me, up = super like.</p>
-    ${st.me ? '<button class="btn ghost" id="back">← Back to swiping</button>' : ''}</div>`);
+    ${st.me ? '<button class="btn ghost" id="back">← Back to swiping</button><button class="btn ghost" id="r2w">🎨 Round 2: pick palettes</button>' : ''}</div>`);
   w.querySelectorAll('[data-n]').forEach(b => b.onclick = () => {
     switchTo(b.dataset.n);
     if (!st.sid) { st.sid = randomSid(); history.replaceState(null, '', location.pathname + '?s=' + st.sid); }   // new private session
     st.screen = 'swipe'; queue = null; curImg = null; save(); render(); startSync();
   });
   const back = w.querySelector('#back'); if (back) back.onclick = () => go('swipe');
+  const r2w = w.querySelector('#r2w'); if (r2w) r2w.onclick = openR2;
   app.appendChild(w);
 }
 
@@ -406,12 +407,13 @@ document.addEventListener('keydown', e => {
 
 function openMenu() {
   sheet = el(`<div class="modal"><div class="sheet"><h3 style="margin-top:0">Menu · ${st.me}</h3>
-    <button class="btn ghost" id="m1">📊 My results so far</button>${sync() && st.sid ? '<button class="btn ghost" id="m2">🔗 Copy invite link for your partner</button>' : ''}
+    <button class="btn ghost" id="m1">📊 My results so far</button><button class="btn ghost" id="m7">🎨 Round 2: pick palettes</button>${sync() && st.sid ? '<button class="btn ghost" id="m2">🔗 Copy invite link for your partner</button>' : ''}
     <button class="btn ghost" id="m6">👤 Switch person (now ${st.me})</button><button class="btn ghost" id="m4">🗑 Reset my swipes</button>
     <button class="btn ghost" id="m5">Close</button></div></div>`);
   const close = () => { sheet = null; render(); };
   sheet.onclick = e => { if (e.target === sheet) close(); };
   sheet.querySelector('#m1').onclick = () => { sheet = null; go('results'); };
+  sheet.querySelector('#m7').onclick = () => { sheet = null; openR2(); };
   const m2 = sheet.querySelector('#m2'); if (m2) m2.onclick = () => { copy(inviteLink(), 'Invite link copied. Send it to your partner.'); };
   sheet.querySelector('#m4').onclick = () => { if (confirm('Delete all of your swipes on this phone?')) { st.votes = {}; st.order = []; st.why = {}; st.done = false; st.r2 = {}; st.r2order = []; st.r2done = false; st.r2styles = null; sheet = null; go('swipe'); } };
   sheet.querySelector('#m6').onclick = () => { sheet = null; go('welcome'); };
@@ -476,9 +478,9 @@ function rResults() {
   const ins = view === 'both' ? insights(me, pp) : insights(view === 'pt' ? pp : me, null);
   const heroImg = (byStyle[top].slice().sort((a, b) => ((st.votes[b.id] || 0) + (pt && unlocked ? (pt.votes[b.id] || 0) : 0)) - ((st.votes[a.id] || 0) + (pt && unlocked ? (pt.votes[a.id] || 0) : 0))))[0];
   const canFinish = calibDone() && done >= MIN_DONE;
-  const r2avail = unlocked && SID.some(x => DIRS[x]);
+  const r2avail = SID.some(x => DIRS[x]);
   const r2n = Object.keys(st.r2 || {}).length;
-  const r2Panel = r2avail ? `<div class="panel"><b>Round 2: pick your palette</b><p class="small muted">Now the details. For your top styles you'll see the same room in two different colour and furnishing directions, and just tap the one you'd rather live in. It stays blind again until you've both finished.</p><button class="btn" id="r2go">${st.r2done ? 'See round 2 results' : r2n ? 'Continue round 2' : 'Start round 2'}</button></div>` : '';
+  const r2Panel = r2avail ? `<div class="panel"><b>Round 2: pick your palette</b><p class="small muted">Now the details. For your top styles you'll see the same room in two different colour and furnishing directions, and just tap the one you'd rather live in. You can do it any time, even before round 1 is finished. It stays blind again until you've both finished.</p><button class="btn" id="r2go">${st.r2done ? 'See round 2 results' : r2n ? 'Continue round 2' : 'Start round 2'}</button></div>` : '';
 
   const tabs = unlocked ? `<div class="tabs"><button data-v="both" class="${view === 'both' ? 'on' : ''}">Both</button><button data-v="me" class="${view === 'me' ? 'on' : ''}">${names.me}</button><button data-v="pt" class="${view === 'pt' ? 'on' : ''}">${names.pt}</button></div>` : '';
   const status = unlocked ? `<p class="muted small">Ranked by ${view === 'both' ? 'how far each style sits above each of your own averages, so it is fair if one of you marks harder; a style only counts if you are both above average' : (view === 'me' ? names.me : names.pt) + "'s taste alone"} · ${done} swiped by ${names.me}${pt ? ' · ' + Object.keys(pt.votes).length + ' by ' + names.pt : ''}</p>`
@@ -524,7 +526,7 @@ function rResults() {
   r.querySelector('#more').onclick = () => go('swipe');
   r.querySelector('#cb').onclick = () => copy(brief, 'Brief copied');
   const fin = r.querySelector('#fin'); if (fin) fin.onclick = () => { st.done = true; save(); render(); toast("Marked done. Waiting for your partner."); };
-  const r2go = r.querySelector('#r2go'); if (r2go) r2go.onclick = () => { if (!(st.r2styles && st.r2styles.length)) { st.r2styles = r2PickStyles(me, pp); } go(st.r2done ? 'r2res' : 'r2'); };
+  const r2go = r.querySelector('#r2go'); if (r2go) r2go.onclick = openR2;
   const inv = r.querySelector('#inv'); if (inv) inv.onclick = () => copy(inviteLink(), 'Invite link copied');
   r.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { resView = b.dataset.v; resTouched = true; render(); });
   const wire = root => root.querySelectorAll('[data-big]').forEach(i => i.onclick = () => lightbox(i.dataset.big));
@@ -551,10 +553,38 @@ function r2PickStyles(me, pp) {
   const agreed = sorted.filter(x => me.gain[x] > 0 && pp.gain[x] > 0);
   return (agreed.length >= 2 ? agreed : sorted.slice(0, Math.min(2, sorted.length)));
 }
+// Round 2 does not wait for round 1. Default = every style with palette photos; if both have finished round 1, pre-tick only the shared ones.
+function r2Suggest() {
+  const all = SID.filter(x => DIRS[x]), pt = st.partner;
+  if (st.done && pt && pt.done !== false && Object.keys(st.votes).length && Object.keys(pt.votes).length) {
+    const picked = r2PickStyles(personProfile(st.votes, st.why), personProfile(pt.votes, pt.why));
+    if (picked.length) return picked;
+  }
+  return all;
+}
+function openR2() { go(st.r2done ? 'r2res' : (st.r2styles && st.r2styles.length) ? 'r2' : 'r2pick'); }
+let r2sel = null;
+function rR2Pick() {
+  const have = SID.filter(x => DIRS[x]);
+  if (!r2sel) r2sel = new Set(r2Suggest());
+  const per = 9;
+  const r = el(`<div><div class="top"><button class="icon" id="back">←</button><h2 style="margin:0;flex:1">Round 2: palettes</h2></div>
+    <p class="muted small">Pick the styles you want to compare. For each one you'll choose between two colour directions, ${per} times, in different rooms. You don't need to have finished round 1. Your picks stay hidden from each other until you've both finished.</p>
+    <div class="grid">${have.map(x => `<button class="tile ${r2sel.has(x) ? 'on' : ''}" data-s="${x}"><img src="flat/${x}/thumb.jpg" alt=""><span>${S[x].name}</span></button>`).join('')}</div>
+    <div class="sticky"><button class="btn" id="go"></button></div></div>`);
+  app.appendChild(r);
+  const upd = () => { const n = r2sel.size, b = r.querySelector('#go'); b.disabled = !n; b.textContent = n ? `Start: ${n} style${n > 1 ? 's' : ''}, ${n * per} comparisons` : 'Pick at least one style'; };
+  r.querySelectorAll('.tile').forEach(b => b.onclick = () => { const x = b.dataset.s; r2sel.has(x) ? r2sel.delete(x) : r2sel.add(x); b.classList.toggle('on'); upd(); });
+  r.querySelector('#go').onclick = () => { st.r2styles = have.filter(x => r2sel.has(x)); r2sel = null; go('r2'); };
+  r.querySelector('#back').onclick = () => go('swipe');
+  upd();
+}
 // Same plan for both of you: 9 comparisons per style, every palette shown 3 times, rooms rotated, sides pre-mixed.
 function r2Plan() {
   const plan = [];
-  (st.r2styles || []).forEach((sid, si) => {
+  const withDirs = SID.filter(x => DIRS[x]);
+  (st.r2styles || []).forEach(sid => {
+    const si = withDirs.indexOf(sid);
     const dirs = seededShuffle(R2DIRS.filter(d => DIRS[sid] && ROOMS.some(r => (DIRS[sid][r] || []).includes(d))), 7001 + si * 13);
     if (dirs.length < 3) return;
     const E = dirs.length === 6 ? [[0, 1], [1, 2], [2, 0], [3, 4], [4, 5], [5, 3], [0, 3], [1, 4], [2, 5]]
@@ -602,7 +632,8 @@ function rR2() {
   s.querySelector('#back').onclick = () => go('results');
 }
 function rR2Res() {
-  const pt = st.partnerR2, names = { me: st.me, pt: st.partner ? st.partner.name : (pt ? pt.name : 'Partner') };
+  const pt = st.partnerR2, names = { me: st.me, pt: (pt && pt.name) || (st.partner && st.partner.name) || NAMES.find(n => n !== st.me) || 'Partner' };
+  if (!(st.r2styles && st.r2styles.length)) { go('r2pick'); return; }
   const total = r2Plan().length, mine = Object.keys(st.r2 || {}).length;
   if (!st.r2done && mine < total) { go('r2'); return; }
   const ok = st.r2done && pt && pt.done;
